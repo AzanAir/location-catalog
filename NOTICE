@@ -1,0 +1,6 @@
+AzanAir Location Catalog · version 1.0.0
+
+Includes geographic data adapted from GeoNames (https://www.geonames.org/),
+licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Selected coordinates were matched to district IDs, reviewed and converted
+to decimal degrees. AzanAir maintains the catalog and its corrections.
