@@ -28,7 +28,7 @@ country when importing a catalog row. For arbitrary GPS points let users
 confirm the country, especially in disputed territories or near a coast.
 Never assign the nearest country automatically.
 
-Recheck polygon agreement with the [source file](research/README.md)
+Recheck polygon agreement with the [source instructions](https://github.com/AzanAir/location-catalog/blob/v1.0.0/research/README.md)
 using `node research/audit.mjs units.geojson`.
 
 ## Second map check
