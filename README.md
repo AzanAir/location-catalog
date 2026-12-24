@@ -1,8 +1,13 @@
 # AzanAir Location Catalog
 
+[GitHub release v1.0.0](https://github.com/AzanAir/location-catalog/releases/tag/v1.0.0) · [Download package](https://github.com/AzanAir/location-catalog/releases/download/v1.0.0/azanair-location-catalog-1.0.0.tgz)
+
 A searchable list of 8,489 locations with decimal coordinates and 306 IANA
-time zone identifiers. Version 1.0.0 contains 8,474 distinct points.
-Different districts can share a point or a name.
+time zone identifiers. Version 1.0.0 contains 8,489 distinct points.
+Different districts can share a name. Each location has one
+representative point. For 28 cities, we used estimates from archived winter
+times checked against the corresponding GeoNames localities (within 4 km).
+These points are approximate and do not identify official calculation sites.
 
 **[locations.json](locations.json)** · [Checksums](manifest.json)
 
@@ -14,7 +19,7 @@ Search by name or ID. The file stays in the browser.
 
 ## Data format
 
-Each entry in the array has five fields. For example,
+Each entry in the array has six fields. For example,
 
 ```json
 {
@@ -22,7 +27,8 @@ Each entry in the array has five fields. For example,
   "city": "ISTANBUL · TURKEY",
   "latitude": 41.007107,
   "longitude": 28.972182,
-  "timezone": "Europe/Istanbul"
+  "timezone": "Europe/Istanbul",
+  "countryCode": "TR"
 }
 ```
 
@@ -31,6 +37,34 @@ from uppercase A–Z and digits 2–9, excluding I and O. Each ID includes at le
 source from their values. Treat `city` as a display label. Latitude is
 positive north and longitude is positive east. The zone identifies the local
 clock rules for the requested date. No UTC offset or prayer calendar is stored.
+
+## Countries and territories
+
+The catalog contains 204 distinct two-letter codes. We use ISO 3166-1
+alpha-2 codes and the user-assigned XK for Kosovo. The code identifies
+a catalog group, not citizenship. Cyprus uses CY, Svalbard uses SJ and
+Curaçao uses CW. Time zones can be shared across borders. Use the code
+directly instead of parsing the city label or time zone.
+
+## Offline coordinate lookup
+
+```js
+import locations from "./locations.json" with { type: "json" };
+import { createCountryLookup } from "./country.mjs";
+
+const countryAt = createCountryLookup(locations);
+console.log(countryAt(41.007107, 28.972182)); // TR
+```
+
+Exact catalog matches take precedence. Otherwise a point returns null
+unless you pass local boundaries as a second argument. Use a GeoJSON
+FeatureCollection of Polygon or MultiPolygon features with an uppercase
+`properties.countryCode`. Positions are longitude then latitude in the
+file. Supply valid closed rings and split shapes crossing the antimeridian.
+The lookup accepts latitude then longitude. It returns null on polygon
+edges, conflicting matches, unassigned points or ambiguous catalog points.
+For custom GeoJSON, map resolution and
+coastline coverage matter. No nearest-city fallback or network call occurs.
 
 ## Use with Node.js
 
@@ -57,12 +91,51 @@ local date and an explicit method.
 Use the version and hashes in [manifest.json](manifest.json) to pin a snapshot. Run `node verify.mjs` from a checkout to verify file hashes,
 identifiers, coordinate ranges, time zones and duplicate records.
 
-## Unconfirmed locations in v1.0.0
+## Reference points and limits
 
-The sample covers sunrise, noon and sunset from 21 December 2026 to 21 January 2027. We compared the experimental European model with archived Diyanet times at the printed UTC offset, including exploratory checks outside Europe. A timing match alone cannot identify a settlement.
+Six pairs of locations previously shared coordinates. All six now have
+distinct points. The [location review](LOCATION-REVIEW.md) documents the
+choices, including the following limits.
 
-| ID | Location | What remains uncertain |
+| ID | Place | How to interpret the point |
 | --- | --- | --- |
-| QK8QG | Horst, Germany | Two nearby villages share the name. Heinsberg matches all 96 sampled times. The other village matches 77, with all differences within one minute. |
-| AXHY6 | Mabula, South Africa | The name refers to both a farm and a nearby reserve. The farm fits the sample better, but both points are within one minute. |
-| K4NCS | Amur Oblast, Russia | Regional reference point. The archived calendar used UTC+8 while Asia/Yakutsk used UTC+9. |
+| QK8QG | Horst, Germany | Heinsberg is the best match in the 32-day sample. The Hückelhoven namesake also matches within one minute. |
+| AXHY6 | Mabula, South Africa | The point represents the farm. The nearby lodge also matches within one minute. |
+| K4NCS | Amur Oblast, Russia | Regional reference at 54° N, 128° E. Use Asia/Yakutsk (UTC+9 in 2027). The archived calendar used UTC+8. |
+| U3YA6 | Marl-Hamm, Germany | The label supports Marl. The nearby Hamm in Haltern fits the times more closely. |
+| SXHWY | Pingxiang, Jiangxi, China | The stored point represents the city. The archive differs by up to two minutes. |
+
+## Local ESM package
+
+Use a runtime supporting JSON import attributes, such as Node 22.12+.
+
+```js
+import { locations, createCountryLookup } from "@azanair/location-catalog";
+const countryAt = createCountryLookup(locations);
+const { latitude, longitude } = locations[0];
+console.log(countryAt(latitude, longitude));
+```
+
+No polygon data is bundled. See the [map audit](MAP-AUDIT.md)
+for coverage and known disagreements. Code is MIT. Keep the geographic
+data attribution in NOTICE when redistributing the catalog.
+
+
+## Build and verify locally
+
+```sh
+npm ci --ignore-scripts
+npm run check
+npm pack
+```
+
+Install the generated archive in a separate project with
+`npm install /path/to/azanair-location-catalog-1.0.0.tgz`.
+This works without a registry release. The package includes TypeScript declarations.
+
+
+## Project
+
+[Contributing](CONTRIBUTING.md) · [Changes](CHANGELOG.md) · [Security](SECURITY.md)
+
+Code and declarations are MIT. See [NOTICE](NOTICE) for GeoNames CC BY 4.0 attribution and the additional regional reference.

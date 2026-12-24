@@ -1,0 +1,56 @@
+{
+  "name": "@azanair/location-catalog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AzanAir locations, time zones and offline country lookup",
+  "type": "module",
+  "license": "SEE LICENSE IN NOTICE",
+  "exports": {
+    ".": "./index.mjs",
+    "./country": "./country.mjs",
+    "./locations.json": "./locations.json",
+    "./manifest.json": "./manifest.json"
+  },
+  "files": [
+    "index.mjs",
+    "country.mjs",
+    "locations.json",
+    "manifest.json",
+    "NOTICE",
+    "MAP-AUDIT.md",
+    "LOCATION-REVIEW.md",
+    "index.d.mts",
+    "country.d.mts",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "test": "node verify.mjs && node --test country.test.mjs",
+    "prepack": "node verify.mjs",
+    "test:package": "node scripts/test-package.mjs",
+    "check": "npm test && npm run test:package"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AzanAir/location-catalog.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AzanAir/location-catalog/issues"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "azanair",
+    "offline",
+    "coordinates",
+    "timezones",
+    "gazetteer"
+  ],
+  "sideEffects": false,
+  "types": "./index.d.mts"
+}

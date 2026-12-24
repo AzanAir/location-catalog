@@ -4,3 +4,10 @@ Includes geographic data adapted from GeoNames (https://www.geonames.org/),
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 Selected coordinates were matched to district IDs, reviewed and converted
 to decimal degrees. AzanAir maintains the catalog and its corrections.
+
+AzanAir code and declarations are licensed under MIT. See LICENSE.
+
+Amur Oblast regional reference (54° N, 128° E) adapted from
+Administrative divisions of Russia, UK Permanent Committee on Geographical
+Names, page 2. © Crown Copyright 2015.
+https://assets.publishing.service.gov.uk/media/5a80956940f0b62305b8bffb/Russia-Administrative_Divisions.pdf

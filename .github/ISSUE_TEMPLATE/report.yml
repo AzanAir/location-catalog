@@ -1,0 +1,23 @@
+name: Report a problem
+description: Reproduce a geographic data or package problem using public inputs
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Package version and runtime
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Minimal reproduction
+      description: Include five-character AzanAir ID, public map reference, administrative area and time zone. Omit personal data and secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual results
+      description: Include a public reference where possible.
+    validations:
+      required: true
