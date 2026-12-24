@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 (unreleased)
+## 1.1.0 (2026-12-24)
 
 - Add Darh Obası (Al Jabalīyah), Syria. All 8,489 existing records are unchanged.
 - See [reference point review](LOCATION-REVIEW.md) for the geographic evidence and calendar discrepancy.

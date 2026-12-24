@@ -1,7 +1,6 @@
 {
   "name": "@azanair/location-catalog",
   "version": "1.1.0",
-  "private": true,
   "description": "AzanAir locations, time zones and offline country lookup",
   "type": "module",
   "license": "SEE LICENSE IN NOTICE",

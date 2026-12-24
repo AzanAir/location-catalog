@@ -1,4 +1,4 @@
-# Country lookup audit · catalog 1.1.0 candidate
+# Country lookup audit · catalog 1.1.0
 
 We tested Natural Earth 5.1.2 map units (1:10m) at all 8,490 records.
 A polygons-only lookup agreed with 8,301 catalog

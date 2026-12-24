@@ -1,6 +1,6 @@
 # Reference point review
 
-## 1.1.0 candidate
+## 1.1.0
 
 **Darh Obası, Syria (KVNCX).** [GeoNames](https://www.geonames.org/170993/)
 lists Darh Obassi and Dāgh Ūbāsī as names for Al Jabalīyah. The point

@@ -1,15 +1,21 @@
 # AzanAir Location Catalog
 
-[Latest published GitHub release v1.0.0](https://github.com/AzanAir/location-catalog/releases/tag/v1.0.0) · [Download package](https://github.com/AzanAir/location-catalog/releases/download/v1.0.0/azanair-location-catalog-1.0.0.tgz)
+[npm package](https://www.npmjs.com/package/@azanair/location-catalog) · [GitHub releases](https://github.com/AzanAir/location-catalog/releases)
 
 A searchable list of 8,490 locations with decimal coordinates and 306 IANA
-time zone identifiers. The 1.1.0 candidate contains 8,490 distinct points.
+time zone identifiers. Each point is distinct.
 Different districts can share a name. Each location has one
 representative point. For 28 cities, we used estimates from archived winter
 times checked against the corresponding GeoNames localities (within 4 km).
 These points are approximate and do not identify official calculation sites.
 
 **[locations.json](locations.json)** · [Checksums](manifest.json)
+
+## Install
+
+```sh
+npm install @azanair/location-catalog@1.1.0
+```
 
 ## Try it
 
@@ -130,7 +136,7 @@ npm pack
 ```
 
 Install the generated archive in a separate project with
-`npm install /path/to/azanair-location-catalog-1.0.0.tgz`.
+`npm install /path/to/azanair-location-catalog-1.1.0.tgz`.
 This works without a registry release. The package includes TypeScript declarations.
 
 
