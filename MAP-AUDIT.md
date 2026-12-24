@@ -1,9 +1,9 @@
-# Country lookup audit · catalog 1.0.0
+# Country lookup audit · catalog 1.1.0 candidate
 
-We tested Natural Earth 5.1.2 map units (1:10m) at all 8,489 records.
-A polygons-only lookup agreed with 8,300 catalog
+We tested Natural Earth 5.1.2 map units (1:10m) at all 8,490 records.
+A polygons-only lookup agreed with 8,301 catalog
 labels. The resolver checks exact catalog points first. With that policy all
-8,489 labels round-trip. This measures consistency, not GPS accuracy.
+8,490 labels round-trip. This measures consistency, not GPS accuracy.
 
 | Map output | Explanation or screening group | Rows |
 |---|---|---:|
@@ -44,7 +44,7 @@ the correct country or settlement center.
 | Other code (52) | 50 | 2 | 0 |
 | No code (137) | 115 | 2 | 20 |
 
-CGAZ agreed on 8,401 of 8,489 points. It recovered 165 disagreements and
+In the earlier 1.0.0 audit, CGAZ agreed on 8,401 of 8,489 points. It recovered 165 disagreements and
 lost 64 matches. Of the 37 new label differences, 10 use separate Gaza
 Strip and West Bank labels. Others include territories grouped under a
 parent country. We did not remap these labels. With the original map

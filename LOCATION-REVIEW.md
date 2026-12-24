@@ -1,4 +1,23 @@
-# Reference point review · 1.0.0
+# Reference point review
+
+## 1.1.0 candidate
+
+**Darh Obası, Syria (KVNCX).** [GeoNames](https://www.geonames.org/170993/)
+lists Darh Obassi and Dāgh Ūbāsī as names for Al Jabalīyah. The point
+36.65784° N, 36.77634° E is consistent with the [local map](https://mapcarta.com/12687664)
+and [reports from Afrin](https://www.trthaber.com/haber/gundem/afrinde-teror-orgutunun-egitim-alani-bulundu-360538.html).
+The archived Diyanet schedule appears to use a different reference point.
+At the village, experimental sunrise, noon and sunset were 13–15 minutes
+later than the archived published times across 32 days from 21 December 2026.
+The catalog represents the village. It does not adjust published times.
+
+**Villefranche, France.** The short name alone does not distinguish the
+municipalities. [The local DITIB association](https://www.net1901.org/association/MOSQUEE-DITIB-VILLEFRANCHE%2C1001364168.html)
+uses this name in Villefranche-sur-Saône. Select Villefranche-sur-Saône
+(BLH9T) or Villefranche-de-Rouergue (6SWT6) by full name. We keep both
+records and omit an ambiguous third entry.
+
+## 1.0.0
 
 We reviewed 15 records, moved eight points and retained all AzanAir IDs,
 labels and IANA zones. Each location has one point. This review uses the

@@ -4731,6 +4731,7 @@
   {"id": "KUZNJ", "city": "TUUSULA · FINLAND", "latitude": 60.385895, "longitude": 25.022913, "timezone": "Europe/Helsinki", "countryCode": "FI"},
   {"id": "KVC8E", "city": "LURE(HAUTE-SAONE) · FRANCE", "latitude": 47.68294, "longitude": 6.49658, "timezone": "Europe/Paris", "countryCode": "FR"},
   {"id": "KVCLD", "city": "TARTU · ESTONYA", "latitude": 58.373824, "longitude": 26.723421, "timezone": "Europe/Tallinn", "countryCode": "EE"},
+  {"id": "KVNCX", "city": "DARH OBASI · SYRIA", "latitude": 36.65784, "longitude": 36.77634, "timezone": "Asia/Damascus", "countryCode": "SY"},
   {"id": "KW7AU", "city": "KHABAROVSK · RUSSIA", "latitude": 48.452457, "longitude": 135.133742, "timezone": "Asia/Vladivostok", "countryCode": "RU"},
   {"id": "KWA5N", "city": "KNOKKE-HEIST · BELGIUM", "latitude": 51.343423, "longitude": 3.291302, "timezone": "Europe/Brussels", "countryCode": "BE"},
   {"id": "KWBB6", "city": "IHSUUJ · MONGOLIA", "latitude": 48.2257, "longitude": 106.29152, "timezone": "Asia/Ulaanbaatar", "countryCode": "MN"},

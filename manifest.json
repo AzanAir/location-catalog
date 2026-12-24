@@ -1,13 +1,13 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "idNamespace": "azanair",
   "counts": {
-    "districts": 8489,
-    "distinctPoints": 8489,
+    "districts": 8490,
+    "distinctPoints": 8490,
     "timezones": 306,
     "countryCodes": 204
   },
   "sha256": {
-    "locations.json": "3fa2467978d4f537ab97f1b840b51b4b5f3e8ec799d06c5bc2b690b57749f10d"
+    "locations.json": "f12326a01e8e1d0958f637de2984fa8cfab76ea173b215bd1e28f400147da73d"
   }
 }

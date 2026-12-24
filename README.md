@@ -1,9 +1,9 @@
 # AzanAir Location Catalog
 
-[GitHub release v1.0.0](https://github.com/AzanAir/location-catalog/releases/tag/v1.0.0) · [Download package](https://github.com/AzanAir/location-catalog/releases/download/v1.0.0/azanair-location-catalog-1.0.0.tgz)
+[Latest published GitHub release v1.0.0](https://github.com/AzanAir/location-catalog/releases/tag/v1.0.0) · [Download package](https://github.com/AzanAir/location-catalog/releases/download/v1.0.0/azanair-location-catalog-1.0.0.tgz)
 
-A searchable list of 8,489 locations with decimal coordinates and 306 IANA
-time zone identifiers. Version 1.0.0 contains 8,489 distinct points.
+A searchable list of 8,490 locations with decimal coordinates and 306 IANA
+time zone identifiers. The 1.1.0 candidate contains 8,490 distinct points.
 Different districts can share a name. Each location has one
 representative point. For 28 cities, we used estimates from archived winter
 times checked against the corresponding GeoNames localities (within 4 km).
