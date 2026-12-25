@@ -61,5 +61,5 @@
   ],
   "sideEffects": false,
   "types": "./index.d.mts",
-  "homepage": "https://azanair.github.io/prayer-times/libraries.html#location-catalog"
+  "homepage": "https://docs.azanair.com/libraries#location-catalog"
 }

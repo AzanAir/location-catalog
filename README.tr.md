@@ -8,7 +8,7 @@
 
 8.490 şehir ve ilçe kaydında koordinat, ülke kodu ve saat dilimi bulun. Veriler cihazınızda kalır. Katalog 306 IANA saat dilimini ve 204 ülke veya bölge kodunu kapsar.
 
-[Haritayı aç](https://azanair.github.io/prayer-times/map.html?lang=tr) · [JSON dosyasını aç](locations.json) · [Sürüm ve dosya özetleri](manifest.json)
+[Haritayı aç](https://docs.azanair.com/map?lang=tr) · [JSON dosyasını aç](locations.json) · [Sürüm ve dosya özetleri](manifest.json)
 
 ## Kurulum
 
@@ -67,7 +67,7 @@ console.log(countryAt(
 
 - [Veri alanları, GeoJSON sınırları ve çevrimdışı kullanım](docs/catalog.tr.md)
 - [Konum incelemesi](LOCATION-REVIEW.md) ve [harita karşılaştırması](MAP-AUDIT.md) (İngilizce)
-- [Hesaplayıcıda dene](https://azanair.github.io/prayer-times/calculator.html?lang=tr) — **Yerel katalog aç** seçeneğiyle JSON dosyasını yükleyin. Dosya tarayıcınızda kalır.
+- [Hesaplayıcıda dene](https://docs.azanair.com/calculator?lang=tr) — **Yerel katalog aç** seçeneğiyle JSON dosyasını yükleyin. Dosya tarayıcınızda kalır.
 
 Kod ve tür tanımları [MIT](LICENSE) lisanslıdır. Veriyi dağıtırken GeoNames (CC BY 4.0) ve ek bölgesel kaynak için [NOTICE](NOTICE) dosyasındaki atıfları koruyun.
 

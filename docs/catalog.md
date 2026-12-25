@@ -4,7 +4,7 @@
 
 For 28 cities we estimated points from archived winter times and checked them against GeoNames localities within 4 km. These approximate points do not identify official calculation sites.
 
-To search by name or ID, open the [calculator](https://azanair.github.io/prayer-times/calculator.html?lang=en) and select **Open a local catalog**. Use the [JSON file](../locations.json). For the relative imports below, run the examples from a source checkout next to `country.mjs` and `locations.json`.
+To search by name or ID, open the [calculator](https://docs.azanair.com/calculator?lang=en) and select **Open a local catalog**. Use the [JSON file](../locations.json). For the relative imports below, run the examples from a source checkout next to `country.mjs` and `locations.json`.
 
 ## Data format
 
