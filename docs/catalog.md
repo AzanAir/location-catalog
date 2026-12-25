@@ -8,7 +8,7 @@ To search by name or ID, open the [calculator](https://docs.azanair.com/calculat
 
 ## Data format
 
-Examples use 1.3.0. [Install with npm](../README.md#install) or [build the package from source](#build-and-verify-locally).
+Examples use 1.3.1. [Install with npm](../README.md#install) or [build the package from source](#build-and-verify-locally).
 
 Each entry in the array has six fields. For example,
 
@@ -166,7 +166,7 @@ data attribution in NOTICE when redistributing the catalog.
 
 ## Build and verify locally
 
-From a checkout of this repository at version 1.3.0, run the following with Node.js 24.
+From a checkout of this repository at version 1.3.1, run the following with Node.js 24.
 
 ```sh
 npm ci --ignore-scripts
@@ -175,5 +175,5 @@ npm pack
 ```
 
 Install the generated archive in a separate project with
-`npm install /path/to/azanair-location-catalog-1.3.0.tgz`.
+`npm install /path/to/azanair-location-catalog-1.3.1.tgz`.
 This works without a registry release. The package includes TypeScript declarations.

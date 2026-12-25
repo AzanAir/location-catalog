@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1 (2026-12-25)
+
+- Update documentation links and the npm homepage to docs.azanair.com. All 8,490 locations, IDs, names, time zones and lookup behavior are unchanged.
+
 ## 1.3.0 (2026-12-25)
 
 - Add locationNames, displayCity and the latin.json export. Keep the six

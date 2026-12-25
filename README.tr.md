@@ -13,7 +13,7 @@
 ## Kurulum
 
 ```sh
-npm install @azanair/location-catalog@1.3.0
+npm install @azanair/location-catalog@1.3.1
 ```
 
 ESM paketi TypeScript türlerini içerir. JSON içe aktarma özniteliklerini destekleyen Node.js 22.12 veya üzerini kullanın.

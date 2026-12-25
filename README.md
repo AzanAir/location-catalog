@@ -13,7 +13,7 @@ Look up coordinates, country codes and local time zones for 8,490 city and distr
 ## Install
 
 ```sh
-npm install @azanair/location-catalog@1.3.0
+npm install @azanair/location-catalog@1.3.1
 ```
 
 This ESM package includes TypeScript declarations. Use a runtime with JSON import attributes, such as Node.js 22.12 or later.
