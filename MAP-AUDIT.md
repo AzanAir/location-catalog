@@ -1,5 +1,9 @@
 # Country lookup audit · catalog 1.1.0
 
+[Catalog guide](docs/catalog.md) · [Türkçe özet](docs/catalog.tr.md)
+
+[Map comparison](#second-map-check) · [Settlement review](#settlement-review)
+
 We tested Natural Earth 5.1.2 map units (1:10m) at all 8,490 records.
 A polygons-only lookup agreed with 8,301 catalog
 labels. The resolver checks exact catalog points first. With that policy all

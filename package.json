@@ -1,7 +1,7 @@
 {
   "name": "@azanair/location-catalog",
   "version": "1.1.0",
-  "description": "AzanAir locations, time zones and offline country lookup",
+  "description": "Look up coordinates, IANA time zones and country codes offline from a catalog of cities and districts.",
   "type": "module",
   "license": "SEE LICENSE IN NOTICE",
   "exports": {
@@ -22,7 +22,9 @@
     "country.d.mts",
     "CHANGELOG.md",
     "CONTRIBUTING.md",
-    "SECURITY.md"
+    "SECURITY.md",
+    "README.tr.md",
+    "docs"
   ],
   "scripts": {
     "test": "node verify.mjs && node --test country.test.mjs",
@@ -44,12 +46,20 @@
     "access": "public"
   },
   "keywords": [
-    "azanair",
-    "offline",
+    "location-catalog",
+    "cities",
+    "districts",
     "coordinates",
+    "latitude-longitude",
+    "iana-timezone",
     "timezones",
-    "gazetteer"
+    "country-codes",
+    "geojson",
+    "gazetteer",
+    "offline",
+    "azanair"
   ],
   "sideEffects": false,
-  "types": "./index.d.mts"
+  "types": "./index.d.mts",
+  "homepage": "https://azanair.github.io/prayer-times/libraries.html#location-catalog"
 }
