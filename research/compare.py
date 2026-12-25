@@ -15,7 +15,7 @@ with source.open("rb") as stream:
         raise ValueError("Unexpected CGAZ snapshot. Review feature schema and line layout.")
 catalog = json.loads((Path(__file__).resolve().parents[1] / "locations.json").read_text())
 conflicts = json.loads(previous.read_text())
-baseline = {(r["city"], r["countryCode"]): r["onMap"] for r in conflicts}
+baseline = {r["id"]: r["onMap"] for r in conflicts}
 points = shapely.points([[p["longitude"], p["latitude"]] for p in catalog])
 tree = shapely.STRtree(points)
 matches = [set() for _ in catalog]
@@ -39,7 +39,7 @@ writer = csv.writer(sys.stdout, lineterminator="\n")
 writer.writerow(["id","catalog","natural_earth","cgaz"])
 for row, labels in zip(catalog, matches):
     code = row["countryCode"]
-    old = baseline.get((row["city"], code), code)
+    old = baseline.get(row["id"], code)
     status = "match" if labels == {code} else "other" if labels else "empty"
     counts[("match" if old == code else "other" if old else "empty",status)] += 1
     if old != code or status != "match":

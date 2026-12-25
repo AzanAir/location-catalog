@@ -14,7 +14,7 @@ These points are approximate and do not identify official calculation sites.
 ## Install
 
 ```sh
-npm install @azanair/location-catalog@1.1.0
+npm install @azanair/location-catalog@1.2.0
 ```
 
 ## Try it
@@ -30,7 +30,7 @@ Each entry in the array has six fields. For example,
 ```json
 {
   "id": "BJU89",
-  "city": "ISTANBUL · TURKEY",
+  "city": "İstanbul · Türkiye",
   "latitude": 41.007107,
   "longitude": 28.972182,
   "timezone": "Europe/Istanbul",
@@ -43,6 +43,42 @@ from uppercase A–Z and digits 2–9, excluding I and O. Each ID includes at le
 source from their values. Treat `city` as a display label. Latitude is
 positive north and longitude is positive east. The zone identifies the local
 clock rules for the requested date. No UTC offset or prayer calendar is stored.
+
+## Localized display names
+
+```js
+import { locations, localizedCity } from "@azanair/location-catalog";
+
+const place = locations.find(row => row.id === "CANEP");
+localizedCity(place, "tr-TR"); // Kaynaşlı · Düzce · Türkiye
+localizedCity(place, "de");    // Kaynaşlı · Düzce · Türkei
+```
+
+The six fields are unchanged. Display names now use mixed case and Unicode.
+The first component is the local name or an established romanization. Regional
+qualifiers retain their local spelling. Country labels use English by default.
+Use the ID for matching across releases.
+
+The helper accepts tr, en, ar, id, ur, bn, fr, de, ms, fa, ru and es, including
+regional variants. It uses [language-specific names](translations.json) by ID
+and falls back to the catalog spelling when no translation is available.
+Country names come from the runtime's Intl.DisplayNames and can vary by ICU
+version. Other valid language tags return the stored label unchanged.
+
+### Searching names
+
+```js
+import { createLocationSearch, localizedCity } from "@azanair/location-catalog";
+
+const search = createLocationSearch("tr");
+const results = search("m.ereglisi");
+console.log(results.map(row => localizedCity(row, "tr")));
+```
+
+Build the index once per UI language. Search accepts IDs, current names,
+translations and old town names. It ignores case, Latin accents and punctuation.
+Legacy spellings only help find records. Render the returned records with
+`localizedCity` and retain their IDs when multiple points share a label.
 
 ## Countries and territories
 
@@ -105,11 +141,11 @@ choices, including the following limits.
 
 | ID | Place | How to interpret the point |
 | --- | --- | --- |
-| QK8QG | Horst, Germany | Heinsberg is the best match in the 32-day sample. The Hückelhoven namesake also matches within one minute. |
-| AXHY6 | Mabula, South Africa | The point represents the farm. The nearby lodge also matches within one minute. |
-| K4NCS | Amur Oblast, Russia | Regional reference at 54° N, 128° E. Use Asia/Yakutsk (UTC+9 in 2027). The archived calendar used UTC+8. |
-| U3YA6 | Marl-Hamm, Germany | The label supports Marl. The nearby Hamm in Haltern fits the times more closely. |
-| SXHWY | Pingxiang, Jiangxi, China | The stored point represents the city. The archive differs by up to two minutes. |
+| QK8QG | Horst, Germany | The point refers to Heinsberg. Hückelhoven also has a Horst. |
+| AXHY6 | Mabula, South Africa | The point represents the farm. |
+| K4NCS | Amur Oblast, Russia | Regional reference at 54° N, 128° E. Use Asia/Yakutsk (UTC+9 in 2027). |
+| U3YA6 | Marl-Hamm, Germany | The label supports Marl. Haltern also has a Hamm. |
+| SXHWY | Pingxiang, Jiangxi, China | The stored point represents the city. |
 
 ## Local ESM package
 
@@ -136,7 +172,7 @@ npm pack
 ```
 
 Install the generated archive in a separate project with
-`npm install /path/to/azanair-location-catalog-1.1.0.tgz`.
+`npm install /path/to/azanair-location-catalog-1.2.0.tgz`.
 This works without a registry release. The package includes TypeScript declarations.
 
 

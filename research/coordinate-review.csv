@@ -1,0 +1,130 @@
+id,label,decision,previous_latitude,previous_longitude,candidate_latitude,candidate_longitude,point_source,supporting_source,assessment
+3CSRP,Au · Zürich · Switzerland,corrected,47.580142,8.494793,47.24185,8.64406,https://www.geonames.org/2661691/,https://www.wikidata.org/wiki/Q678231,Au ZH is a locality in Wädenswil on Lake Zürich.
+4YE2J,Өлзийт · Mongolia,corrected,47.3222752,110.6535044,47.50444,110.17278,https://en.wikipedia.org/wiki/%C3%96lziit%2C_Khentii,https://mapcarta.com/N3774795922,"The former Ulziit center in Khentii is west of Öndörkhaan. Use the village point, corroborated by the mapped hamlet, rather than the administrative centroid."
+5LVNT,Horsens · Denmark,corrected,55.694935,9.539334,55.86066,9.85034,https://www.geonames.org/2619771/,https://museumhorsens.dk/arkaeologi/kulturmiljoeer/kulturmiljoeeridettidligerevejleamt,Horsens town in municipality 615. Vejle is a separate city and Langholt is the historical namesake in Aalborg.
+7JTUW,Asbach · Bayern · Germany,corrected,48.76965,11.65861,48.46976,12.99498,https://www.geonames.org/2955331/,https://pfarrkirchen.de/media/faltplan_pfarrkirchen.pdf#page=1,Asbach and Lanzing are distinct hamlets in Pfarrkirchen.
+BWKXK,Bissingen an der Enz · Baden-Württemberg · Germany,corrected,48.960667,8.832889,48.95,9.1,https://www.geonames.org/2948203/,https://www.leo-bw.de/detail-gis/-/Detail/details/ORT/labw_ortslexikon/1172/x,"The Bissingen district of Bietigheim-Bissingen (08118079), distinct from the separate municipal record."
+DF92J,İncesu · Kayseri · Türkiye,corrected,38.61976,35.435927,38.6224,35.18261,https://www.geonames.org/311358/,https://www.geonames.org/8631787/,"İncesu district seat in Kayseri (7910469), west of the former point near Hacılar."
+H86GQ,Quierschied · Saarland · Germany,corrected,49.412571,7.004529,49.31667,7.05,https://www.geonames.org/2851337/,https://www.geonames.org/2936824/,"Quierschied municipal seat in Saarland (10041516), south of Dirmingen."
+J7U6G,სიღნაღი · Georgia,corrected,41.456208,45.750055,41.61918,45.92227,https://www.geonames.org/611902/,https://georgia.travel/cities-towns/sighnaghi,"Sighnaghi town in Kakheti, administrative seat of municipality 611901."
+KRKFA,Bühl · Baden-Württemberg · Germany,corrected,48.605915,9.147881,48.69676,8.13523,https://www.geonames.org/2941976/,https://www.buehl.de/ceasy/resource/11891?download=1#page=23,Bühl in Rastatt district (08216007) near Baden-Baden. Exclude the Tübingen namesake.
+LDKRW,Көксарай · Turkistan · Kazakhstan,corrected,43.3050166,68.2486078,42.65137,68.15516,https://www.geonames.org/1522491/,https://www.gov.kz/org/ontustik/press/news/details/1338648?lang=kk,The Otyrar village has the exact Kazakh name.
+P5G6T,St. Veit an der Glan · Austria,corrected,46.72391,14.1178,46.76806,14.36028,https://www.geonames.org/2766359/,https://www.oesterreich.gv.at/de/orgsearch/org/2399,Sankt Veit an der Glan district seat in Carinthia (20527). Glan in Feldkirchen is a different locality.
+PFJTT,Hohenstein-Oberstetten · Baden-Württemberg · Germany,corrected,49.231759,9.138,48.32901,9.33151,https://www.geonames.org/2858899/,https://www.gemeinde-hohenstein.de/gemeindeleben/,"Oberstetten in Hohenstein municipality (08415090), Reutlingen district. Exclude the other Oberstetten localities."
+PTCH3,Кызыл-Суу · Issyk-Kul · Kyrgyzstan,corrected,42.4782102,78.3955986,42.34211,78.00644,https://www.geonames.org/1527497/,https://kyzyl-suu.gov.kg/agenttiktin-taryhy/,Kyzyl-Suu in Issyk-Kul has the alias Pokrovka. Karakol is a separate town.
+QX8NF,Зуунмод · Mongolia,corrected,47.9220509,106.9155007,47.70694,106.95278,https://www.geonames.org/2031517/,https://zuunmod.to.gov.mn/77/all,"Zuunmod, capital of Töv (18). The alternate Dzuunmod in Ulaanbaatar (20) is not the provincial capital."
+R42R9,Khoilik · Mongolia,corrected,49.5,89.616667,49.3,89.71667,https://www.geonames.org/1515558/,https://fallingrain.com/world/MG/03/Khoilik.html,Use the populated place rather than the stream of the same name. Retain Asia/Hovd.
+R9ZLM,Кара-Суу · Naryn · Kyrgyzstan,corrected,41.4283,75.9957,41.12865,75.67989,https://www.geonames.org/1528089/,https://shailoo.gov.kg/ru/news/2873/,Use the At-Bashy village in Naryn. Kochkor also has a namesake.
+UY3ER,Sankt Valentin · Austria,corrected,48.284136,14.306943,48.16667,14.51667,https://www.geonames.org/2766365/,https://www.sanktvalentin.at/index.php/unsere-stadt/unsere-stadt,"Sankt Valentin in Amstetten district (30531), Lower Austria. Linz is a separate city."
+VM3W4,Қызылқайнар · Kazakhstan,corrected,42.9,71.36667,42.83633,71.52133,https://www.geonames.org/11118830/,https://law.gov.kz/api/documents/87144/kaz/download/pdf#page=1,Qyzylqaynar in Zhambyl has the alias Akzhar. Taraz is a separate city.
+W7A4N,Haag · Amstetten · Austria,corrected,48.120227,14.872748,48.11362,14.56753,https://www.geonames.org/2777164/,https://www.haag.gv.at/Bezirkshauptmannschaft_Amstetten_Sozialamt_Aussenstelle_Haag_5,Stadt Haag in Amstetten district (30514). Exclude the smaller Haag in municipality 30501.
+WPX6X,Кара-Суу · Chüy · Kyrgyzstan,corrected,42.8746212,74.5697617,43.04934,73.9182,https://www.geonames.org/8064012/,https://www.shailoo.gov.kg/kg/vybory-noyabr-2021/shema-i-granicy-odnomandatnyh-okrugov/chujskaya-oblast/,Use the Jayyl district village in Chüy. Bishkek remains a search hint.
+EGEKF,Oranienburg · Brandenburg · Germany,corrected,52.769794,13.408256,52.748,13.25194,https://www.geonames.org/2857129/,,Use the named settlement reference in GeoNames.
+EUH4K,Bonn · Nordrhein-Westfalen · Germany,corrected,50.802247,7.205138,50.73438,7.09549,https://www.geonames.org/2946447/,,Use the named settlement reference in GeoNames.
+EKWN6,Nürnberg · Bayern · Germany,corrected,49.342418,11.116223,49.45421,11.07752,https://www.geonames.org/2861650/,,Use the named settlement reference in GeoNames.
+X4PUU,Santa Teresa · Australia,corrected,-24.003475,134.418815,-24.1307,134.3733,https://www.geonames.org/8219824/,,Use the named settlement reference in GeoNames.
+V83SD,Salisbury · Australia,corrected,-34.919735,138.605085,-34.76667,138.63333,https://www.geonames.org/2062013/,,Use the named settlement reference in GeoNames.
+5QK8Z,Gaisberg · Austria,corrected,47.806255,13.095717,46.96667,14.41667,https://www.geonames.org/2779015/,,Use the named settlement reference in GeoNames.
+XYQYG,Tielt · Belgium,corrected,50.780688,4.792712,50.9421,4.90505,https://www.geonames.org/2785477/,,Use the named settlement reference in GeoNames.
+K748M,Brčko · Bosnia & Herzegovina,corrected,44.830105,18.699478,44.87162,18.8163,https://www.geonames.org/3203521/,,Use the named settlement reference in GeoNames.
+9TNNJ,Стара Загора · Bulgaria,corrected,42.335756,25.510982,42.43205,25.64262,https://www.geonames.org/726848/,,Use the named settlement reference in GeoNames.
+LATPG,Ngozi · Burundi,corrected,-2.88413,29.928838,-2.9075,29.8306,https://www.geonames.org/430569/,,Use the named settlement reference in GeoNames.
+5W4PG,Rutana · Burundi,corrected,-3.893763,30.090395,-3.9279,29.992,https://www.geonames.org/433635/,,Use the named settlement reference in GeoNames.
+SXU3Z,贵阳 · China,corrected,26.643861,106.618022,26.58333,106.71667,https://www.geonames.org/1809461/,,Use the named settlement reference in GeoNames.
+7JHLD,爱辉区 · Heihe · China,corrected,50.176864,127.318887,50.24413,127.49016,https://www.geonames.org/2036973/,,Use the named settlement reference in GeoNames.
+6AVN6,河源 · China,corrected,23.820526,114.746704,23.73333,114.68333,https://www.geonames.org/1786112/,,Use the named settlement reference in GeoNames.
+JW9VJ,会泽 · China,corrected,26.350419,103.416674,26.41571,103.2931,https://www.geonames.org/1784337/,,Use the named settlement reference in GeoNames.
+HUAQ5,鸡西 · China,corrected,45.348285,130.841675,45.29322,130.96217,https://www.geonames.org/2036389/,,Use the named settlement reference in GeoNames.
+6M8RC,汕尾 · China,corrected,22.882849,115.208138,22.78199,115.3475,https://www.geonames.org/1795928/,,Use the named settlement reference in GeoNames.
+WU4EE,Jayapura · Indonesia,corrected,-2.670697,140.822108,-2.53371,140.71813,https://www.geonames.org/2082600/,,Use the named settlement reference in GeoNames.
+55YGC,Padang · Indonesia,corrected,-0.895568,100.445199,-0.94924,100.35427,https://www.geonames.org/1633419/,,Use the named settlement reference in GeoNames.
+CF9ZU,Carrières-sous-Poissy · France,corrected,48.9071,2.192749,48.94952,2.04068,https://www.geonames.org/3028521/,,Use the named settlement reference in GeoNames.
+3LV4H,Chichester · United Kingdom,corrected,50.944902,-0.765745,50.83673,-0.78003,https://www.geonames.org/2653192/,,Use the named settlement reference in GeoNames.
+Z4UEQ,日立 · Japan,corrected,36.514051,140.603028,36.6,140.65,https://www.geonames.org/2112708/,,Use the named settlement reference in GeoNames.
+ZXB5J,Obiliq · Kosovo,corrected,42.59027,20.875787,42.68694,21.07028,https://www.geonames.org/787534/,,Use the named settlement reference in GeoNames.
+UA2Q5,ສາລະວັນ · Laos,corrected,15.824103,106.361095,15.71652,106.41744,https://www.geonames.org/1653334/,,Use the named settlement reference in GeoNames.
+EAM4K,Гостивар · North Macedonia,corrected,41.72389,21.00611,41.79627,20.90799,https://www.geonames.org/790295/,,Use the named settlement reference in GeoNames.
+9NR94,Melaka · Malaysia,corrected,2.322985,102.337624,2.196,102.2405,https://www.geonames.org/1734759/,,Use the named settlement reference in GeoNames.
+Z96BR,قنا · Egypt,corrected,26.171765,32.625347,26.16418,32.72671,https://www.geonames.org/350550/,,Use the named settlement reference in GeoNames.
+99C23,Батсүмбэр · Mongolia,corrected,48.413606,106.941631,48.37062,106.74076,https://www.geonames.org/2030068/,,Use the named settlement reference in GeoNames.
+ZSH4V,Булган · Bayan-Ölgii · Mongolia,corrected,47.090919,91.128224,46.9267,91.08782,https://www.geonames.org/1515579/,,Use the named settlement reference in GeoNames.
+XECSV,Замын-Үүд · Mongolia,corrected,43.802156,111.834112,43.7193,111.90777,https://www.geonames.org/8468638/,,Use the named settlement reference in GeoNames.
+VSUY9,کراچی · Pakistan,corrected,24.938833,67.089141,24.8608,67.0104,https://www.geonames.org/1174872/,,Use the named settlement reference in GeoNames.
+XE8TC,Cusco · Peru,corrected,-13.551969,-72.069168,-13.53188,-71.96701,https://www.geonames.org/3941584/,,Use the named settlement reference in GeoNames.
+UNZPJ,Санкт-Петербург · Russia,corrected,59.821127,30.388194,59.93863,30.31413,https://www.geonames.org/498817/,,Use the named settlement reference in GeoNames.
+6EXGM,Artigas · Uruguay,corrected,-32.48333,-53.51667,-30.40431,-56.46926,https://www.geonames.org/3443758/,,Use the named settlement reference in GeoNames.
+GF8EU,Waitākere · New Zealand,corrected,-36.91754,174.65773,-36.85126,174.54477,https://www.geonames.org/2179867/,,Use the named settlement reference in GeoNames.
+FVJN8,شنقيط · Mauritania,corrected,20.44036,-12.2622,20.463,-12.362,https://www.geonames.org/2380519/,,Use the named settlement reference in GeoNames.
+5G9BP,Duhok · Iraq,corrected,37.03934,43.0061,36.86608,42.9879,https://www.geonames.org/96994/,,Use the named settlement reference in GeoNames.
+8ZS2P,Avanos · Nevşehir · Türkiye,corrected,38.864985,34.863809,38.715,34.84667,https://www.geonames.org/322965/,,Use the named settlement reference in GeoNames.
+2ZFHS,Chula Vista · California · United States,corrected,32.629195,-116.971992,32.64005,-117.0842,https://www.geonames.org/5336899/,,Use the named settlement reference in GeoNames.
+EU6GD,Daytona Beach · Florida · United States,corrected,29.18888,-81.126041,29.21081,-81.02283,https://www.geonames.org/4152872/,,Use the named settlement reference in GeoNames.
+ZFS3J,Miramar · Florida · United States,corrected,25.97516,-80.335731,25.98731,-80.23227,https://www.geonames.org/4164601/,,Use the named settlement reference in GeoNames.
+TLCXC,Columbus · Georgia · United States,corrected,32.497799,-84.87392,32.46098,-84.98771,https://www.geonames.org/4188985/,,Use the named settlement reference in GeoNames.
+4DSSB,Las Vegas · Nevada · United States,corrected,36.190364,-115.279104,36.17497,-115.13722,https://www.geonames.org/5506956/,,Use the named settlement reference in GeoNames.
+2SZ5R,Oklahoma City · Oklahoma · United States,corrected,35.393761,-97.602513,35.46756,-97.51643,https://www.geonames.org/4544349/,,Use the named settlement reference in GeoNames.
+4JBSD,Austin · Texas · United States,corrected,30.222346,-97.836521,30.26715,-97.74306,https://www.geonames.org/4671654/,,Use the named settlement reference in GeoNames.
+DKJ5L,Texas City · Texas · United States,corrected,29.483391,-94.836941,29.38385,-94.9027,https://www.geonames.org/4736134/,,Use the named settlement reference in GeoNames.
+8MLHB,St. Catharines · Ontario · Canada,corrected,43.270858,-79.261356,43.17126,-79.24267,https://www.geonames.org/6155721/,,Use the named settlement reference in GeoNames.
+8553R,Kabataş · Ordu · Türkiye,corrected,40.75458,37.2858,40.75,37.45,https://www.geonames.org/744958/,,Use the named settlement reference in GeoNames.
+U6DSF,Altınova · Yalova · Türkiye,corrected,40.628108,29.384673,40.69495,29.50986,https://www.geonames.org/752042/,,Use the named settlement reference in GeoNames.
+24CGJ,کندوز · Afghanistan,corrected,36.884389,68.763242,36.72895,68.857,https://www.geonames.org/1135689/,,Use the named settlement reference in GeoNames.
+265JH,Sultandağı · Afyonkarahisar · Türkiye,corrected,38.614611,31.361423,38.53111,31.22806,https://www.geonames.org/300201/,https://en.wikipedia.org/wiki/Sultanda%C4%9F%C4%B1,Use the district seat in Afyonkarahisar.
+37H6T,Nurdağı · Gaziantep · Türkiye,corrected,37.150572,36.854383,37.16821,36.73623,https://www.geonames.org/415534/,https://en.wikipedia.org/wiki/Nurda%C4%9F%C4%B1,Use the district seat in Gaziantep.
+3KV25,Şalpazarı · Trabzon · Türkiye,corrected,40.844792,39.197347,40.93826,39.19006,https://www.geonames.org/740303/,https://mapcarta.com/13826284,Use the district seat in Trabzon.
+3PTX2,Уфа · Russia,corrected,54.823096,56.094756,54.74306,55.96779,https://www.geonames.org/479561/,https://en.wikipedia.org/wiki/Ufa,Use the mapped city center for Ufa.
+4BCNA,Korkut · Muş · Türkiye,corrected,38.768582,41.915027,38.7339,41.78396,https://www.geonames.org/306476/,https://mapcarta.com/12958630,Use the district seat in Muş.
+4D6VQ,Huế · Vietnam,corrected,16.349255,107.395227,16.4619,107.59546,https://www.geonames.org/1580240/,https://en.wikipedia.org/wiki/Hu%E1%BA%BF,Use the mapped city center for Huế.
+4LV5L,Şemdinli · Hakkâri · Türkiye,corrected,37.251907,44.445356,37.30514,44.5742,https://www.geonames.org/301209/,https://en.wikipedia.org/wiki/%C5%9Eemdinli,Use the district seat in Hakkâri.
+5AVRT,Mutki · Bitlis · Türkiye,corrected,38.424717,41.79246,38.40624,41.92018,https://www.geonames.org/304009/,https://en.wikipedia.org/wiki/Mutki,Use the district seat in Bitlis.
+5N7TE,Havza · Samsun · Türkiye,corrected,41.070456,35.729746,40.97056,35.66222,https://www.geonames.org/745714/,https://mapcarta.com/13837106,Use the district seat in Samsun.
+64C6Y,Əsgəran · Azerbaijan,corrected,39.833994,46.796791,39.9391,46.83161,https://www.geonames.org/148450/,https://en.wikipedia.org/wiki/Askeran,Use the mapped city center for Askyaran.
+6QGF2,Turhal · Tokat · Türkiye,corrected,40.400482,36.210138,40.3875,36.08111,https://www.geonames.org/738618/,https://en.wikipedia.org/wiki/Turhal,Use the district seat in Tokat.
+6QXXF,Louisville · Kentucky · United States,corrected,38.141177,-85.776881,38.25424,-85.75941,https://www.geonames.org/4299276/,https://en.wikipedia.org/wiki/Louisville%2C_Kentucky,Use the mapped city center for Louisville.
+6XD53,Birecik · Şanlıurfa · Türkiye,corrected,37.075165,38.08271,37.02577,37.97841,https://www.geonames.org/321062/,https://en.wikipedia.org/wiki/Birecik,Use the district seat in Şanlıurfa.
+7SH6Q,Bozova · Şanlıurfa · Türkiye,corrected,37.331202,38.375955,37.3625,38.52667,https://www.geonames.org/320581/,https://en.wikipedia.org/wiki/Bozova,Use the district seat in Şanlıurfa.
+8TNPG,Gazipaşa · Antalya · Türkiye,corrected,36.321293,32.445797,36.26942,32.31792,https://www.geonames.org/314812/,https://en.wikipedia.org/wiki/Gazipa%C5%9Fa,Use the district seat in Antalya.
+97U56,용인 · South Korea,corrected,37.315922,127.099511,37.23825,127.17795,https://www.geonames.org/1832426/,https://mapcarta.com/W778037211,Use the Yongin reference near city hall.
+9JU5F,İkizdere · Rize · Türkiye,corrected,40.703791,40.637408,40.77484,40.55227,https://www.geonames.org/745362/,https://mapcarta.com/13836402,Use the district seat in Rize.
+A4CDX,Hizan · Bitlis · Türkiye,corrected,38.143606,42.525588,38.22498,42.4183,https://www.geonames.org/312024/,https://en.wikipedia.org/wiki/Hizan,Use the Hizan district seat. Gürece is a separate settlement.
+A59YQ,Tchibanga · Gabon,corrected,-2.85,11.03333,-2.93323,10.98178,https://www.geonames.org/2396253/,https://mapcarta.com/Tchibanga,Use the mapped city center for Tchibanga.
+AWEYK,Derik · Mardin · Türkiye,corrected,37.296173,40.163368,37.36336,40.26473,https://www.geonames.org/316899/,https://mapcarta.com/12979476,Use the district seat in Mardin.
+B6QUD,សៀមរាប · Cambodia,corrected,13.475017,104.031224,13.36179,103.86056,https://www.geonames.org/1822214/,https://en.wikipedia.org/wiki/Siem_Reap,Use the mapped city center for Siem Reap.
+BFUC4,Seyitgazi · Eskişehir · Türkiye,corrected,39.358247,30.614437,39.44472,30.69472,https://www.geonames.org/300920/,https://mapcarta.com/12947518,Use the district seat in Eskişehir.
+CVNSX,Silifke · Mersin · Türkiye,corrected,36.498536,33.911677,36.37778,33.93444,https://www.geonames.org/300808/,https://en.wikipedia.org/wiki/Silifke,Use the district seat in Mersin.
+ES6NT,Çubuk · Ankara · Türkiye,corrected,40.329394,33.037993,40.23861,33.03222,https://www.geonames.org/748870/,https://mapcarta.com/13843418,Use the district seat in Ankara.
+EY93X,Malazgirt · Muş · Türkiye,corrected,39.228156,42.480206,39.1465,42.53536,https://www.geonames.org/304916/,https://en.wikipedia.org/wiki/Malazgirt,Use the district seat in Muş.
+GAGPU,Gülnar · Mersin · Türkiye,corrected,36.40621,33.286466,36.34148,33.39921,https://www.geonames.org/313669/,https://mapcarta.com/12973016,Use the district seat in Mersin.
+HECQZ,Gerze · Sinop · Türkiye,corrected,41.740493,35.112494,41.80361,35.20111,https://www.geonames.org/746913/,https://en.wikipedia.org/wiki/Gerze%2C_Sinop,Use the district seat in Sinop.
+JP9EY,長崎 · Japan,corrected,32.925538,130.02718,32.75,129.88333,https://www.geonames.org/1856177/,https://en.wikipedia.org/wiki/Nagasaki,Use the mapped city center for Nagasaki.
+KYK6C,İbradı · Antalya · Türkiye,corrected,37.127988,31.487256,37.09694,31.59917,https://www.geonames.org/322817/,https://en.wikipedia.org/wiki/%C4%B0brad%C4%B1,Use the district seat in Antalya.
+LVGWN,Selim · Kars · Türkiye,corrected,40.543354,42.734321,40.45772,42.78287,https://www.geonames.org/739847/,https://mapcarta.com/N207357822,Use the district seat in Kars.
+M644G,Ottawa · Ontario · Canada,corrected,45.209415,-75.783876,45.41117,-75.69812,https://www.geonames.org/6094817/,https://en.wikipedia.org/wiki/Ottawa,Use the mapped city center for Ottawa.
+MHTRW,Seydişehir · Konya · Türkiye,corrected,37.471958,31.951471,37.41926,31.84527,https://www.geonames.org/301010/,https://mapcarta.com/12947698,Use the district seat in Konya.
+MHX5G,Çekmeköy · İstanbul · Türkiye,corrected,41.090333,29.304876,41.04118,29.17838,https://www.geonames.org/749387/,https://en.wikipedia.org/wiki/%C3%87ekmek%C3%B6y,Use the district seat in İstanbul.
+MSAVZ,Köyceğiz · Muğla · Türkiye,corrected,37.026305,28.758475,36.9585,28.6889,https://mapcarta.com/29609600,https://mapcarta.com/12958066,Use the lakeside town center. The namesake village is southeast of the town.
+MVRB3,السماوة · Iraq,corrected,31.231797,45.262492,31.33198,45.2944,https://www.geonames.org/98530/,https://en.wikipedia.org/wiki/Samawah,Use the mapped city center for As Samawah.
+NWUG6,Torul · Gümüşhane · Türkiye,corrected,40.482221,39.194229,40.55071,39.28344,https://www.geonames.org/738668/,https://mapcarta.com/13823014,Use the district seat in Gümüşhane.
+PGNY2,Bulanık · Muş · Türkiye,corrected,39.061715,42.135947,39.08656,42.27158,https://www.geonames.org/320448/,https://mapcarta.com/29607396,Use the district seat in Muş.
+PWU8R,Emirdağ · Afyonkarahisar · Türkiye,corrected,39.018473,31.300756,39.01972,31.15,https://www.geonames.org/315621/,https://mapcarta.com/12976920,Use the district seat in Afyonkarahisar.
+REMG8,أوباري · Libya,corrected,26.378444,12.779714,26.59034,12.77511,https://www.geonames.org/2219235/,https://en.wikipedia.org/wiki/Ubari,Use the mapped city center for Ubari.
+RNPFZ,İmranlı · Sivas · Türkiye,corrected,39.814376,38.207352,39.87544,38.11358,https://www.geonames.org/311433/,https://en.wikipedia.org/wiki/%C4%B0mranl%C4%B1,Use the district seat in Sivas.
+RUDTA,Yapraklı · Çankırı · Türkiye,corrected,40.726888,33.904553,40.75785,33.77819,https://www.geonames.org/737980/,https://mapcarta.com/29609632,Use the district seat in Çankırı.
+SBX2B,Göksun · Kahramanmaraş · Türkiye,corrected,38.128092,36.530157,38.02096,36.4973,https://www.geonames.org/314188/,https://en.wikipedia.org/wiki/G%C3%B6ksun,Use the district seat in Kahramanmaraş.
+SQMR8,Mustafakemalpaşa · Bursa · Türkiye,corrected,39.982447,28.529055,40.03815,28.40866,https://www.geonames.org/741385/,https://mapcarta.com/13828448,Use the district seat in Bursa.
+SR7VG,Siracusa · Italy,corrected,37.093388,15.034018,37.07542,15.28664,https://www.geonames.org/2523083/,https://en.wikipedia.org/wiki/Syracuse%2C_Sicily,Use the urban center of Siracusa on the east coast.
+U565X,Palmas · Brazil,corrected,-10.298928,-48.347463,-10.16745,-48.32766,https://www.geonames.org/3474574/,https://mapcarta.com/N14382621050,Use the mapped city center for Palmas.
+UJ4RP,Çavdır · Burdur · Türkiye,corrected,37.064359,29.7406,37.155,29.69389,https://www.geonames.org/319163/,https://mapcarta.com/12984004,Use the district seat in Burdur.
+W4RQX,Раменское · Russia,corrected,55.491183,38.379985,55.56341,38.24152,https://www.geonames.org/502965/,https://en.wikipedia.org/wiki/Ramenskoye%2C_Moscow_Oblast,Use the mapped city center for Ramenskoye.
+WFRCB,Lapseki · Çanakkale · Türkiye,corrected,40.266232,26.792921,40.34417,26.68556,https://www.geonames.org/741878/,https://mapcarta.com/13829434,Use the district seat in Çanakkale.
+WVRYK,Sarıkamış · Kars · Türkiye,corrected,40.239862,42.55253,40.32769,42.58705,https://www.geonames.org/740088/,https://en.wikipedia.org/wiki/Sar%C4%B1kam%C4%B1%C5%9F,Use the district seat in Kars.
+XBKTW,Halfeti · Şanlıurfa · Türkiye,corrected,37.28604,37.995464,37.23336,37.94546,https://www.geonames.org/309433/,https://mapcarta.com/Halfeti,"Use the modern administrative center near Karaotlak, east of Old Halfeti."
+XHCCP,Şirvan · Siirt · Türkiye,corrected,38.08714,42.15407,38.06251,42.02517,https://www.geonames.org/300632/,https://en.wikipedia.org/wiki/%C5%9Eirvan%2C_Siirt,Use the district seat in Siirt.
+XPC49,Çınar · Diyarbakır · Türkiye,corrected,37.626917,40.254678,37.72226,40.40696,https://www.geonames.org/318404/,https://en.wikipedia.org/wiki/%C3%87%C4%B1nar%2C_Diyarbak%C4%B1r,Use the district seat in Diyarbakır.
+XQBBH,Laçın · Azerbaijan,corrected,39.783114,46.382055,39.63742,46.54977,https://www.geonames.org/147625/,https://en.wikipedia.org/wiki/Lachin,Use Laçın town instead of a district reference.
+XY9HY,Ardeşen · Rize · Türkiye,corrected,41.090986,41.170234,41.19064,40.97935,https://www.geonames.org/751949/,https://en.wikipedia.org/wiki/Arde%C5%9Fen%2C_Rize,Use the district seat in Rize.
+YMAQP,포천 · South Korea,corrected,37.798296,127.246901,37.8937,127.20028,https://www.geonames.org/1839102/,https://mapcarta.com/W469301639,Use the Pocheon reference near city hall.
+YXMUY,Ahlat · Bitlis · Türkiye,corrected,38.790648,42.352459,38.7489,42.48007,https://www.geonames.org/325103/,https://en.wikipedia.org/wiki/Ahlat,Use the district seat in Bitlis.
+Z8JZE,Almus · Tokat · Türkiye,corrected,40.318003,37.037115,40.37583,36.90444,https://www.geonames.org/752083/,https://mapcarta.com/13849844,Use the district seat in Tokat.
+ZC5FD,Diyadin · Ağrı · Türkiye,corrected,39.454967,43.631522,39.54056,43.67135,https://www.geonames.org/316542/,https://mapcarta.com/12978762,Use the district seat in Ağrı.
+ZY2RX,Fındıklı · Rize · Türkiye,corrected,41.188174,41.252532,41.269,41.14002,https://www.geonames.org/747090/,https://mapcarta.com/31444300,Use the district seat in Rize.

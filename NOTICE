@@ -1,9 +1,13 @@
-AzanAir Location Catalog · version 1.1.0
+AzanAir Location Catalog · version 1.2.0
 
 Includes geographic data adapted from GeoNames (https://www.geonames.org/),
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 Selected coordinates were matched to district IDs, reviewed and converted
-to decimal degrees. AzanAir maintains the catalog and its corrections.
+to decimal degrees. Local spellings and selected alternate names
+were adapted from GeoNames and edited for display. AzanAir maintains the catalog and its corrections.
+
+Ulziit (Khentii) village coordinates from the geographic reference in
+https://en.wikipedia.org/wiki/%C3%96lziit%2C_Khentii
 
 AzanAir code and declarations are licensed under MIT. See LICENSE.
 
@@ -11,3 +15,12 @@ Amur Oblast regional reference (54° N, 128° E) adapted from
 Administrative divisions of Russia, UK Permanent Committee on Geographical
 Names, page 2. © Crown Copyright 2015.
 https://assets.publishing.service.gov.uk/media/5a80956940f0b62305b8bffb/Russia-Administrative_Divisions.pdf
+
+Time-zone membership checked with Timezone Boundary Builder 2026f
+(https://github.com/evansiroky/timezone-boundary-builder/releases/tag/2026f),
+based on © OpenStreetMap contributors, ODbL 1.0
+(https://www.openstreetmap.org/copyright), and IANA tzdb 2026f.
+No zone polygons are distributed.
+
+Köyceğiz town reference from © OpenStreetMap contributors via
+https://mapcarta.com/29609600 (https://www.openstreetmap.org/copyright).

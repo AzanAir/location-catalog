@@ -6,3 +6,5 @@ export interface Location extends CountryPoint {
   timezone: string;
 }
 export const locations: Location[];
+export function localizedCity(location: Location, locale: string): string;
+export function createLocationSearch(locale?: string): (query: string) => Location[];

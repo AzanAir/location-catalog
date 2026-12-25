@@ -1,4 +1,14 @@
-# Country lookup audit · catalog 1.1.0
+# Country lookup audit · catalog 1.2.0
+
+## 1.2.0 after the coordinate review
+
+Natural Earth agrees on 8,301 of 8,490 points, with 52 other codes and
+137 empty results. CGAZ agrees on 8,400. Among the 129 changed positions,
+Natural Earth misses Gerze and CGAZ misses Melaka, Ardeşen and Fındıklı.
+Each of these coastal points is covered by the other map. Both maps agree
+on the other 125. The release results below refer to the original points.
+
+## Published 1.1.0
 
 We tested Natural Earth 5.1.2 map units (1:10m) at all 8,490 records.
 A polygons-only lookup agreed with 8,301 catalog
@@ -33,14 +43,14 @@ using `node research/audit.mjs units.geojson`.
 
 ## Second map check
 
-We compared the same points with the [geoBoundaries CGAZ ADM0 composite](https://www.geoboundaries.org/globalDownloads)
+We compared the same published points with the [geoBoundaries CGAZ ADM0 composite](https://www.geoboundaries.org/globalDownloads)
 (218 features, 10,102,024 vertices). CGAZ uses generalized geometry and
 different territorial conventions. More vertices alone cannot establish
 the correct country or settlement center.
 
 | Natural Earth | CGAZ agrees with catalog | Other label | No polygon |
 |---|---:|---:|---:|
-| Agrees (8,300) | 8,236 | 37 | 27 |
+| Agrees (8,301) | 8,237 | 37 | 27 |
 | Other code (52) | 50 | 2 | 0 |
 | No code (137) | 115 | 2 | 20 |
 

@@ -1,6 +1,6 @@
 {
   "name": "@azanair/location-catalog",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "AzanAir locations, time zones and offline country lookup",
   "type": "module",
   "license": "SEE LICENSE IN NOTICE",
@@ -8,7 +8,8 @@
     ".": "./index.mjs",
     "./country": "./country.mjs",
     "./locations.json": "./locations.json",
-    "./manifest.json": "./manifest.json"
+    "./manifest.json": "./manifest.json",
+    "./translations.json": "./translations.json"
   },
   "files": [
     "index.mjs",
@@ -22,10 +23,15 @@
     "country.d.mts",
     "CHANGELOG.md",
     "CONTRIBUTING.md",
-    "SECURITY.md"
+    "SECURITY.md",
+    "localize.mjs",
+    "translations.json",
+    "search.mjs",
+    "fold.mjs",
+    "search-aliases.json"
   ],
   "scripts": {
-    "test": "node verify.mjs && node --test country.test.mjs",
+    "test": "node verify.mjs && node --test country.test.mjs localize.test.mjs",
     "prepack": "node verify.mjs",
     "test:package": "node scripts/test-package.mjs",
     "check": "npm test && npm run test:package"

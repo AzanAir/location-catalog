@@ -56,3 +56,6 @@ const sample = JSON.parse(example[1]);
 assert.deepEqual(sample, locations.find(row => row.id === sample.id));
 const pkg = JSON.parse(read("package.json"));
 assert.equal(pkg.version, manifest.version);
+for (const file of ["translations.json", "search-aliases.json"]) {
+  for (const id of Object.keys(load(file))) assert.ok(ids.has(id), file + " " + id);
+}

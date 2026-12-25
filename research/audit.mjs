@@ -10,9 +10,9 @@ const boundaries={type:"FeatureCollection",features:source.features
  .map(f=>({...f,properties:{countryCode:f.properties.ISO_A2_EH}}))};
 const lookup=createCountryLookup([],boundaries);
 const conflicts=[];
-for(const {city, latitude, longitude,countryCode} of locations){
+for(const {id, city, latitude, longitude,countryCode} of locations){
  const onMap=lookup(latitude,longitude);
- if(onMap!==countryCode) conflicts.push({city,countryCode,onMap});
+ if(onMap!==countryCode) conflicts.push({id,city,countryCode,onMap});
 }
 console.log(conflicts.length,conflicts.filter(c=>c.onMap===null).length,conflicts.filter(c=>c.onMap).slice(0,7));
 if(output) writeFileSync(output,JSON.stringify(conflicts,null,2));

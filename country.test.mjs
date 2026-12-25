@@ -47,3 +47,77 @@ test("the reviewed namesakes stay distinct and in their respective areas", () =>
   }
   assert.equal(locations.find(r=>r.id==="K4NCS").timezone,"Asia/Yakutsk");
 });
+
+test("corrected catalog points stay near their reviewed settlements", () => {
+  const expected = [
+    ["3CSRP", 47.24185, 8.64406], // Au · Zürich · Switzerland
+    ["7JTUW", 48.46976, 12.99498], // Asbach · Bayern · Germany
+    ["LDKRW", 42.65137, 68.15516], // Көксарай · Turkistan · Kazakhstan
+    ["R42R9", 49.3, 89.71667], // Khoilik · Mongolia
+    ["R9ZLM", 41.12865, 75.67989], // Кара-Суу · Naryn · Kyrgyzstan
+    ["WPX6X", 43.04934, 73.9182], // Кара-Суу · Chüy · Kyrgyzstan
+    ["4YE2J", 47.504, 110.173], // Өлзийт
+    ["5LVNT", 55.861, 9.850], // Horsens
+    ["BWKXK", 48.950, 9.100], // Bissingen an der Enz
+    ["DF92J", 38.622, 35.183], // İncesu
+    ["H86GQ", 49.317, 7.050], // Quierschied
+    ["J7U6G", 41.619, 45.922], // სიღნაღი
+    ["KRKFA", 48.697, 8.135], // Bühl
+    ["P5G6T", 46.768, 14.360], // St. Veit an der Glan
+    ["PFJTT", 48.329, 9.332], // Hohenstein-Oberstetten
+    ["PTCH3", 42.342, 78.006], // Кызыл-Суу
+    ["QX8NF", 47.707, 106.953], // Зуунмод
+    ["UY3ER", 48.167, 14.517], // Sankt Valentin
+    ["VM3W4", 42.836, 71.521], // Қызылқайнар
+    ["W7A4N", 48.114, 14.568], // Haag
+  ];
+  for (const [id, lat, lon] of expected) {
+    const row = locations.find(r => r.id === id);
+    assert.ok(row && Math.abs(row.latitude - lat) < 0.005 &&
+      Math.abs(row.longitude - lon) < 0.005, id);
+  }
+});
+
+test("Khoilik keeps Bayan-Ölgii civil time throughout 2027", () => {
+  const { timezone } = locations.find(row => row.id === "R42R9");
+  assert.equal(timezone, "Asia/Hovd");
+  const hour = new Intl.DateTimeFormat("en-GB", {
+    timeZone: timezone, hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  });
+  for (let day = 1; day <= 365; day++) {
+    assert.equal(hour.format(Date.UTC(2027, 0, day)), "07:00", "day " + day);
+  }
+});
+
+test("the reviewed zones follow regional boundaries and border clock rules", () => {
+  const expected = {
+    "7X5UZ":"America/Matamoros", AP9XQ:"Asia/Ulaanbaatar", SCQ3F:"Asia/Ulaanbaatar",
+    X7QJT:"Asia/Ulaanbaatar", "4FES9":"America/Mexico_City", H3X82:"America/Mexico_City",
+    GVE6L:"America/Mexico_City", UAE2Z:"America/Monterrey", "5CN9D":"Asia/Tashkent",
+    NBSQD:"Asia/Bangkok", BW7Z3:"Asia/Shanghai", KS2K8:"Europe/Moscow",
+  };
+  const points = new Map(locations.map(row => [row.id, row]));
+  for (const [id, zone] of Object.entries(expected)) assert.equal(points.get(id).timezone, zone);
+  const localHour = (id,month) => new Intl.DateTimeFormat("en-GB", {
+    timeZone:points.get(id).timezone, hour:"2-digit", hourCycle:"h23",
+  }).format(Date.UTC(2027,month,15,12));
+  assert.equal(localHour("7X5UZ",0),"06");
+  assert.equal(localHour("7X5UZ",6),"07");
+  for (const month of [0,6]) {
+    assert.equal(localHour("AP9XQ",month),"20");
+    assert.equal(localHour("R42R9",month),"19");
+  }
+});
+
+test("district seats and retained namesakes have distinct reference points", () => {
+  const byID = new Map(locations.map(p=>[p.id,p]));
+  for (const [id,lat,lon] of [
+    ["A4CDX",38.22498,42.4183], ["XBKTW",37.23336,37.94546],
+    ["MSAVZ",36.9585,28.6889], ["ZY2RX",41.269,41.14002],
+    ["XQBBH",39.63742,46.54977], ["JLG4N",42.065224,-122.604131],
+    ["Y4Z9C",35.308401,113.922729], ["VKWB9",43.455135,41.741657],
+  ]) {
+    const row = byID.get(id);
+    assert.deepEqual([row.latitude,row.longitude],[lat,lon],id);
+  }
+});
