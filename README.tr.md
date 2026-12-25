@@ -8,7 +8,7 @@
 
 8.490 şehir ve ilçe kaydında koordinat, ülke kodu ve saat dilimi bulun. Veriler cihazınızda kalır. Katalog 306 IANA saat dilimini ve 204 ülke veya bölge kodunu kapsar.
 
-[Haritayı aç](https://azanair.github.io/prayer-times/map.html?lang=tr) · [JSON dosyasını aç](locations.json) · [Sürüm ve dosya özetleri](manifest.json)
+[Haritayı aç](https://docs.azanair.com/map?lang=tr) · [JSON dosyasını aç](locations.json) · [Sürüm ve dosya özetleri](manifest.json)
 
 ## Kurulum
 
@@ -20,7 +20,7 @@ ESM paketi TypeScript türlerini içerir. JSON içe aktarma özniteliklerini des
 
 **1.3.0** ile yerel adı ve Latin harfli yazımı ayrı ayrı alabilirsiniz. 8.490 kaydın kimliği ve ülke kodu korundu. Almatı bölgesindeki Ақши (Aqshi) köyünün koordinatlarını ve saat dilimini düzelttik. [Adları gösterme ve arama](docs/catalog.tr.md#yerelleştirilmiş-adlar).
 
-8.490 kaydın [değişikliklerini ve kaynaklarını](https://azanair.github.io/prayer-times/catalog.html?lang=tr) inceleyebilirsiniz. Yerel ad ve Latin yazımı için `locationNames(row)`, seçilen dilde gösterim için `displayCity(row, locale)` kullanın. `localizedCity` önceki davranışını korur.
+8.490 kaydın [değişikliklerini ve kaynaklarını](https://docs.azanair.com/catalog?lang=tr) inceleyebilirsiniz. Yerel ad ve Latin yazımı için `locationNames(row)`, seçilen dilde gösterim için `displayCity(row, locale)` kullanın. `localizedCity` önceki davranışını korur.
 
 ## İstanbul’un saat dilimini ve ülke kodunu bulma
 
@@ -71,7 +71,7 @@ console.log(countryAt(
 
 - [Veri alanları, GeoJSON sınırları ve çevrimdışı kullanım](docs/catalog.tr.md)
 - [Konum incelemesi](LOCATION-REVIEW.md) ve [harita karşılaştırması](MAP-AUDIT.md) (İngilizce)
-- [Hesaplayıcıda dene](https://azanair.github.io/prayer-times/calculator.html?lang=tr) — **Yerel katalog aç** seçeneğiyle JSON dosyasını yükleyin. Dosya tarayıcınızda kalır.
+- [Hesaplayıcıda dene](https://docs.azanair.com/calculator?lang=tr) — **Yerel katalog aç** seçeneğiyle JSON dosyasını yükleyin. Dosya tarayıcınızda kalır.
 
 Kod ve tür tanımları [MIT](LICENSE) lisanslıdır. Veriyi dağıtırken GeoNames (CC BY 4.0) ve ek bölgesel kaynak için [NOTICE](NOTICE) dosyasındaki atıfları koruyun.
 

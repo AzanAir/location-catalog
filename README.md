@@ -8,7 +8,7 @@
 
 Look up coordinates, country codes and local time zones for 8,490 city and district records. The catalog works offline and covers 306 IANA time zones and 204 country or territory codes.
 
-[Explore the map](https://azanair.github.io/prayer-times/map.html?lang=en) · [View the JSON](locations.json) · [Version and checksums](manifest.json)
+[Explore the map](https://docs.azanair.com/map?lang=en) · [View the JSON](locations.json) · [Version and checksums](manifest.json)
 
 ## Install
 
@@ -20,7 +20,7 @@ This ESM package includes TypeScript declarations. Use a runtime with JSON impor
 
 **Version 1.3.0** separates local names from Latin spellings. All 8,490 IDs and country codes are unchanged. We corrected the coordinates and time zone for Aqshi in Almaty Region. [Display and search names](docs/catalog.md#localized-display-names).
 
-Browse the [changes and sources](https://azanair.github.io/prayer-times/catalog.html?lang=en) for all 8,490 records. Use `locationNames(row)` for the local and Latin forms, or `displayCity(row, locale)` for a localized label. The previous `localizedCity` behavior is preserved.
+Browse the [changes and sources](https://docs.azanair.com/catalog?lang=en) for all 8,490 records. Use `locationNames(row)` for the local and Latin forms, or `displayCity(row, locale)` for a localized label. The previous `localizedCity` behavior is preserved.
 
 ## Find Istanbul’s time zone and country code
 
@@ -71,7 +71,7 @@ console.log(countryAt(
 
 - [Fields, GeoJSON boundaries and offline usage](docs/catalog.md)
 - [Reference point review](LOCATION-REVIEW.md) and [map audit](MAP-AUDIT.md)
-- [Try the calculator](https://azanair.github.io/prayer-times/calculator.html?lang=en) — choose **Open a local catalog** and select the JSON file. The file stays in your browser.
+- [Try the calculator](https://docs.azanair.com/calculator?lang=en) — choose **Open a local catalog** and select the JSON file. The file stays in your browser.
 
 Code and declarations use [MIT](LICENSE). When redistributing the data, keep the [NOTICE](NOTICE) credits for GeoNames (CC BY 4.0) and the additional regional reference.
 

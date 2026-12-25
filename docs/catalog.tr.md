@@ -1,6 +1,6 @@
 # Konum kataloğu kullanım kılavuzu
 
-[Başlangıç](../README.tr.md) · [English](catalog.md) · [Konumları incele](https://azanair.github.io/prayer-times/map.html?lang=tr)
+[Başlangıç](../README.tr.md) · [English](catalog.md) · [Konumları incele](https://docs.azanair.com/map?lang=tr)
 
 ## Kayıt alanları
 
