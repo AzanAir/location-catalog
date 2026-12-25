@@ -109,3 +109,138 @@ Run from the catalog root and compare against research/point-audit.csv.
 The zone cross-check uses Timezone Boundary Builder 2026f based on
 [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
 under ODbL 1.0. No boundary geometry is included.
+
+## 1.3.0 name review
+
+[names-1.3.csv](names-1.3.csv) is the reviewed input for all 8,490 IDs. It
+keeps the first name component from 1.2.0 in `base`. The ID column is
+`location_id`, since `id` is the language code for Indonesian.
+
+- `local` and `latin` are the chosen display forms. `base` status retains the
+  previous spelling. `local` status changes it. `latin-only` means that
+  only a Latin spelling could be supported for the specific point. These 3
+  rows use that spelling for both fields. The flags describe decisions,
+  not government certification.
+- Numeric IDs link to https://www.geonames.org/ followed by the number.
+  Q identifiers link to https://www.wikidata.org/wiki/ followed by the Q ID.
+  `reference` holds additional place evidence. Some sources identify the
+  locality or parent area without supplying the chosen spelling verbatim.
+- The initial match uses the 1.2.0 point audit. For administrative features
+  we also compared populated places with matching names nearby. We checked
+  alternate names in GeoNames alternateNamesV2 and Wikidata labels via
+  English Wikipedia sitelinks. We excluded historic, short, colloquial and
+  dated alternate-name rows from the new automated language matches.
+  We screened for mismatched administrative levels, old names, script
+  mismatches and homonyms. These sources can share upstream data.
+- `matched` lists language codes for identical GeoNames and Wikidata
+  labels. `reviewed` identifies individual additions. Other nonempty
+  language cells carry over from 1.2.0. Empty cells mean no separate name
+  was selected. A language cell equal to the local spelling is omitted
+  from translations.json. The 12 language columns are checked separately.
+- Latin forms use established spellings or romanizations. Conventions vary
+  by language and source. An English exonym can differ from both forms.
+  Previous city labels and search-only aliases are never used as automatic
+  translations. The older point audit and its reproduction instructions
+  apply to the v1.2.0 checkout.
+
+Run `python3 research/build-names.py` from a checkout with the v1.2.0 tag
+and Python 3.11+. It rebuilds the public name files and SHA-256 values
+without network access. The reviewed CSV is the source of truth for this
+step. Repeating the original source queries can return different labels.
+Run `npm run check` after regenerating the files.
+
+[Local-script follow-up](follow-up-19.csv) records the 19 initially unresolved
+points. Six spellings were resolved initially and three more on the second pass.
+The third pass updated two more and the fourth established the spelling of
+Kyzyk. The fifth matched three historical names in Mongolia to their
+modern forms. The sixth identified Aqshi in Kazakhstan. For the remaining three, a blank
+`confirmed_local` indicates that the Latin form remains in use. Comparison
+links include rejected homonyms. The assessment explains each decision.
+
+The second review covers only the 13 rows without a local spelling after
+the first pass. The original assessment records the first decision.
+For Mongolia, `district_check` gives the polygon containing the catalog
+longitude and latitude in [geoBoundaries MNG ADM2](https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/MNG/ADM2/geoBoundaries-MNG-ADM2.geojson).
+District membership narrows the search but cannot identify a settlement
+by itself. For Laos, the two linked queries and the [2015 village layer](https://gis.cde.unibe.ch/gis/rest/services/Hosted/laos_2015_village_point/FeatureServer/0/query?geometry=101.60,20.28,101.70,20.37&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&outFields=*&f=json)
+cover the same bounding box. Nearby geographic features and historic
+aliases are recorded only as evidence unless the place can be identified.
+
+The third review used [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+data via [Geofabrik](https://download.geofabrik.de/asia.html) dated 2026-12-24.
+We screened named nodes and the first vertex of named ways within about
+4 km in India and Laos and 32 km in Kazakhstan and Mongolia. This screen
+can miss features. Links in the table include nearby features we ruled out.
+
+For India we matched the [LGD village register](https://ramseraph.github.io/opendata/lgd/data/villages.ca1bdce689c60c25.parquet)
+of 2026-12-08 to [Bhuvan boundaries via DataMeet and Indian Open Maps](https://github.com/ramSeraph/indian_admin_boundaries/releases/download/villages/Bhuvan_JK_Villages.geojsonl.7z)
+using the 2001 census code after removing leading zeros. The two catalog
+points are close to but outside the corresponding older polygons. We retained
+the coordinates and used the register and local sources for the names.
+Soungli is the Latin spelling in the register’s local name field. Khanpur has
+an empty local field, so its Hindi spelling comes from the linked local press.
+The Latin column shows the current spelling. The original form remains in
+the base column of names-1.3.csv and in search.
+
+The fourth review compared historical map sheets with local inventories.
+For RRT73 the [Russian gazetteer]( https://nkgf.kz/wp-content/uploads/2021/12/%D0%9C%D0%B0%D0%BD%D0%B3%D1%8B%D1%81%D1%82%D0%B0%D1%83%D1%81%D0%BA%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB.2021.pdf#page=54 )
+and its Kazakh counterpart agree on the spelling for the coastal area
+and the winter camp in Karakiya. This supports the spelling of the name
+already in the catalog. The exact site and its current status remain uncertain.
+For 7R49T we checked village boundaries in [2005](https://gis.cde.unibe.ch/gis/rest/services/Hosted/laos_2005_village_boundary/FeatureServer/0/query?geometry=101.65653,20.32463&geometryType=esriGeometryPoint&returnGeometry=false&inSR=4326&outSR=4326&outFields=*&f=json),
+[2011](https://gis.cde.unibe.ch/gis/rest/services/Hosted/laos_2011_village_boundary/FeatureServer/0/query?geometry=101.65653,20.32463&geometryType=esriGeometryPoint&returnGeometry=false&inSR=4326&outSR=4326&outFields=*&f=json) and 2015. The table links the last query.
+
+The fifth review matched the historic guard posts and relay stations to
+[The New Research of Tuva, 2026 issue 1](https://nit.tuva.asia/nit/ru/article/download/1646/1808/3201#page=14),
+entries 23, 27 and 65. The study links names across periods. It does
+not establish that a modern settlement lies at the historic point.
+Oygor (5NBYB and BXTUY) and Bilüü (WNTUP and D5D5B) each return two
+distinct IDs. Searching for Tarhatay or Beleu retrieves the previous
+record. No points were merged or moved. Entry 60 supplies historical
+forms for Boro Burgaasa but no modern equivalent.
+
+### Aqshi and the seasonal check
+
+For 5RGVA the original region qualifier in [name-review.csv](name-review.csv)
+is Almaty. The assessments through pass five in [follow-up-19.csv](follow-up-19.csv)
+refer to the former [Kostanay point](https://www.geonames.org/1526678/).
+The current point follows [GeoNames 1484885](https://www.geonames.org/1484885/)
+in Ile District. Compare the [Kazakh map label](https://yandex.kz/maps/geo/aqshi_auyly/1508555485/),
+[Russian district notice](https://www.gov.kz/org/ile-kurti/press/news/details/1310742)
+and [English name](https://mapcarta.com/15315448). The village uses
+Asia/Almaty. Both zones currently observe [UTC+5](https://www.gov.kz/org/mfa-jakarta/press/news/details/715495?lang=en).
+
+We compared daily sunrise and sunset midpoints with local MWL calculations.
+In June and December 2027 the mean signed differences rounded to zero
+minutes at the Ile point, versus about −54 minutes at the former point and
++5 minutes at the [other Almaty namesake](https://www.geonames.org/1539160/).
+The seasonal change in day length also fits the Ile point. This check
+distinguishes the villages without determining an exact village center.
+
+The same check supported 7R49T and D5D5B. For JBCXM, R42R9, 4N4AW,
+5NBYB, BXTUY and WNTUP the reference clock ran about an hour ahead in
+both months. We retained Asia/Hovd for all seven Mongolian points per
+[IANA zone1970.tab](https://data.iana.org/time-zones/tzdb/zone1970.tab).
+Solar times cannot establish local spellings or distinguish nearby sites
+with nearly identical solar times.
+
+### Additional checks on the three Latin-only entries
+
+- **7R49T, Beng, Laos.** The University of Bern's [village points](https://gis.cde.unibe.ch/gis/rest/services/Hosted/villagepoints/FeatureServer/0/query?where=usid%3D405&outSR=4326&outFields=*&f=json)
+  and [village offices](https://gis.cde.unibe.ch/gis/rest/services/Hosted/village_office/FeatureServer/0/query?where=dcode%3D405&outSR=4326&outFields=*&f=json)
+  returned 57 and 59 district records respectively. Both place ໂພແກ້ວ
+  about 1 km south and ປາງເດື່ອ about 1.3 km northeast. The layers
+  share coordinates. Neither connects either name to Ban Donkèo, Ban
+  Donkon or Ban Don Koun.
+- **JBCXM, Ulaankhus, Mongolia.** The [energy regulator's service areas](https://consumer.energy.mn/service-areas)
+  include Борбургас as a fifth bag in Bayan-Ölgii. The [Altai district
+  profile](https://altai.bo.gov.mn/zdtg-taniltsuulga/) places that bag
+  in Altai. The historical relay station and the nearby plain remain
+  separate evidence. A district subdivision list cannot rule out a
+  smaller settlement with the same name.
+- **R42R9, Bugat, Mongolia.** A [local history of Tsagaannuur](https://tsagaannuur.blogspot.com/)
+  associates Хойлогийн өргөн ширэг with military activity in 1921.
+  [Tsagaannuur village](https://www.geonames.org/1515136/) lies about
+  23 km north of [the catalog point](https://www.geonames.org/1515558/).
+  The [stream with the same Latin name](https://www.geonames.org/1515557/)
+  is a separate feature. No direct link to the village spelling was found.

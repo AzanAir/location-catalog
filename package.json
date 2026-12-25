@@ -1,6 +1,6 @@
 {
   "name": "@azanair/location-catalog",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Search city and district names offline in 12 languages and look up coordinates, IANA time zones and country codes.",
   "type": "module",
   "license": "SEE LICENSE IN NOTICE",
@@ -9,7 +9,8 @@
     "./country": "./country.mjs",
     "./locations.json": "./locations.json",
     "./manifest.json": "./manifest.json",
-    "./translations.json": "./translations.json"
+    "./translations.json": "./translations.json",
+    "./latin.json": "./latin.json"
   },
   "files": [
     "index.mjs",
@@ -30,7 +31,8 @@
     "fold.mjs",
     "search-aliases.json",
     "README.tr.md",
-    "docs"
+    "docs",
+    "latin.json"
   ],
   "scripts": {
     "test": "node verify.mjs && node --test country.test.mjs localize.test.mjs",

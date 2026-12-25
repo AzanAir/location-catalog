@@ -18,6 +18,14 @@ diff research/compare.csv local.csv
 
 Çıktıda yalnızca etiket sonuçları bulunur. CGAZ geometrisi pakete dahil değildir. Kaynak [Runfola ve diğerleri, geoBoundaries (2020)](https://doi.org/10.1371/journal.pone.0231866).
 
+## 1.3.0 ad ve konum incelemesi
+
+[Ad tablosu](names-1.3.csv) 8.490 kayıt için önceki adı, yerel adı, Latin yazımını ve 12 dilde doğrulanabilen karşılıkları içerir. 443 kaydın ana adı güncellendi. [Ek incelemede](follow-up-19.csv) Ban Donkèo, Boro Burgaasa ve Khoilik için yerel yazım doğrulanamadığından Latin yazımı korundu.
+
+5RGVA kaydını Almatı bölgesindeki [Ақши köyüne](https://www.geonames.org/1484885/) taşıdık ve saat dilimini Asia/Almaty olarak düzelttik. [Adayların karşılaştırması](README.md#aqshi-and-the-seasonal-check) eski noktanın neden elendiğini açıklar.
+
+v1.2.0 etiketi bulunan bir kopyada Python 3.11 veya üzeriyle `python3 research/build-names.py` çalıştırın. Üretilen verileri ve paket kurulumunu `npm run check` ile doğrulayın.
+
 ## 1.2.0 incelemeleri
 
 - [Ad incelemesi](name-review.csv) ilk taramada eşleşmeyen 527 kimliği içerir. Eşleşme bulunamaması tek başına hata kanıtı değildir. 68 temel ad ve yalnızca çevirisi değişen 26 kayıt güncellendi.

@@ -58,6 +58,6 @@ for (const file of ["README.md", "README.tr.md"]) {
 }
 const pkg = JSON.parse(read("package.json"));
 assert.equal(pkg.version, manifest.version);
-for (const file of ["translations.json", "search-aliases.json"]) {
+for (const file of ["translations.json", "search-aliases.json", "latin.json"]) {
   for (const id of Object.keys(load(file))) assert.ok(ids.has(id), file + " " + id);
 }

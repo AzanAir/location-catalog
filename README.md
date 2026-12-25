@@ -13,12 +13,14 @@ Look up coordinates, country codes and local time zones for 8,490 city and distr
 ## Install
 
 ```sh
-npm install @azanair/location-catalog@1.2.0
+npm install @azanair/location-catalog@1.3.0
 ```
 
 This ESM package includes TypeScript declarations. Use a runtime with JSON import attributes, such as Node.js 22.12 or later.
 
-**Version 1.2.0** adds display names in 12 languages and search by legacy names. It keeps all 8,490 IDs and country codes, with 129 coordinate corrections and 10 time zone corrections. [Install 1.2.0 from source](docs/catalog.md#build-and-verify-locally) or [see search examples](docs/catalog.md#searching-names).
+**Version 1.3.0** separates local names from Latin spellings. All 8,490 IDs and country codes are unchanged. We corrected the coordinates and time zone for Aqshi in Almaty Region. [Display and search names](docs/catalog.md#localized-display-names).
+
+Browse the [changes and sources](https://azanair.github.io/prayer-times/catalog.html?lang=en) for all 8,490 records. Use `locationNames(row)` for the local and Latin forms, or `displayCity(row, locale)` for a localized label. The previous `localizedCity` behavior is preserved.
 
 ## Find Istanbul’s time zone and country code
 
@@ -46,7 +48,7 @@ console.log(countryAt(
 
 **Different places can share a name.** Match records by `id` and display `city`. Use `timezone` for the date you need, since the UTC offset can change.
 
-## Example record in 1.2.0
+## Example record in 1.3.0
 
 ```json
 {

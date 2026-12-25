@@ -13,12 +13,14 @@
 ## Kurulum
 
 ```sh
-npm install @azanair/location-catalog@1.2.0
+npm install @azanair/location-catalog@1.3.0
 ```
 
 ESM paketi TypeScript türlerini içerir. JSON içe aktarma özniteliklerini destekleyen Node.js 22.12 veya üzerini kullanın.
 
-**1.2.0** ile 12 dilde ad gösterimi ve eski yer adlarıyla arama eklendi. 8.490 kimlik ve ülke kodu korundu. 129 koordinat ve 10 saat dilimi düzeltildi. [1.2.0’ı kaynaktan kurun](docs/catalog.tr.md#kaynak-koddan-kurulum) veya [arama örneğine bakın](docs/catalog.tr.md#arama).
+**1.3.0** ile yerel adı ve Latin harfli yazımı ayrı ayrı alabilirsiniz. 8.490 kaydın kimliği ve ülke kodu korundu. Almatı bölgesindeki Ақши (Aqshi) köyünün koordinatlarını ve saat dilimini düzelttik. [Adları gösterme ve arama](docs/catalog.tr.md#yerelleştirilmiş-adlar).
+
+8.490 kaydın [değişikliklerini ve kaynaklarını](https://azanair.github.io/prayer-times/catalog.html?lang=tr) inceleyebilirsiniz. Yerel ad ve Latin yazımı için `locationNames(row)`, seçilen dilde gösterim için `displayCity(row, locale)` kullanın. `localizedCity` önceki davranışını korur.
 
 ## İstanbul’un saat dilimini ve ülke kodunu bulma
 
@@ -46,7 +48,7 @@ console.log(countryAt(
 
 **Aynı adı taşıyan yerler olabilir.** Kayıtları `id` ile eşleştirin. `city` alanını ekranda gösterin. Saat farkı tarihe göre değişebildiği için yerel saati hesaplarken `timezone` kullanın.
 
-## 1.2.0 sürümünden örnek kayıt
+## 1.3.0 sürümünden örnek kayıt
 
 ```json
 {

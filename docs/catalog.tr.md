@@ -21,7 +21,7 @@ Beş karakterli kimlikler rastgele atanır. A–Z harfleri (I ve O hariç) ve 2�
 
 ## Yerelleştirilmiş adlar
 
-Aşağıdaki iki örnek için [1.2.0 sürümünü kurun](../README.tr.md#kurulum). Kayıtların altı alanı değişmedi. Adlar artık Unicode karakterleriyle ve büyük, küçük harflerle saklanır. İlk bölüm yerel adı veya yerleşik Latin harfli yazımı içerir. Bölge adlarının yerel yazımı korunur. Ülke etiketleri varsayılan olarak İngilizcedir. Sürümler arasında kimlikle eşleştirin.
+Aşağıdaki iki örnek için [1.3.0 sürümünü kurun](../README.tr.md#kurulum). Kayıtların altı alanı değişmedi. Adlar artık Unicode karakterleriyle ve büyük, küçük harflerle saklanır. İlk bölüm yerel adı veya yerleşik Latin harfli yazımı içerir. Bölge adlarının yerel yazımı korunur. Ülke etiketleri varsayılan olarak İngilizcedir. Sürümler arasında kimlikle eşleştirin.
 
 ```js
 import { locations, localizedCity } from "@azanair/location-catalog";
@@ -32,6 +32,22 @@ localizedCity(place, "de");    // Kaynaşlı · Düzce · Türkei
 ```
 
 Desteklenen dil kodları tr, en, ar, id, ur, bn, fr, de, ms, fa, ru ve es ile bunların bölgesel biçimleridir. İşlev [çevirileri](../translations.json) kimliğe göre seçer. Çeviri yoksa katalogdaki yazımı kullanır. Ülke adları Intl.DisplayNames ile alınır ve ICU sürümüne göre değişebilir. Diğer geçerli dil kodlarında kayıtlı etiket aynen döner.
+
+### Yerel ad ve Latin harfli yazım
+
+`locationNames` yalnızca yer adını döndürür. `displayCity` varsa dile özgü adı, ardından kullanıcının alfabesiyle uyumlu yerel adı, son olarak Latin yazımını seçer. Bölge ve ülke bilgilerini ekler. `localizedCity` önceki sürümdeki gibi çeviri olmadığında katalogdaki yazımı korur. Desteklenmeyen dillerde her iki işlev de `city` değerini döndürür.
+
+```js
+import { locations, locationNames, displayCity } from "@azanair/location-catalog";
+
+const place = locations.find(row => row.id === "629V5");
+const names = locationNames(place);
+console.log(names.local, names.latin); // Москва Moskva
+console.log(names.translations.tr);   // Moskova
+console.log(displayCity(place, "en")); // Moscow · Russia
+```
+
+[Latin yazımları](../latin.json) yalnızca yerel addan farklıysa saklanır. Kaynağa göre yerleşik bir Latin yazımı veya çevriyazı kullanılır. 3 kayıtta yerel alfabe doğrulanamadığı için her iki alan da kaynağın Latin yazımını içerir. Arama eski yazımları da kapsar.
 
 ## Arama
 
@@ -89,7 +105,7 @@ console.log(city.city, format.format(new Date()));
 
 ## Kaynak koddan kurulum
 
-1.2.0 kaynak kodunu indirin ve depo kökünde Node.js 24 kullanın.
+1.3.0 kaynak kodunu indirin ve depo kökünde Node.js 24 kullanın.
 
 Aynı veriyi kullanmak için [manifest.json](../manifest.json) içindeki sürümü ve dosya özetlerini sabitleyin. Depo kökünde `node verify.mjs` ile dosya özetlerini, kimlikleri, koordinat aralıklarını, saat dilimlerini ve yinelenen kayıtları kontrol edin.
 
@@ -99,4 +115,4 @@ npm run check
 npm pack
 ```
 
-Arşivi başka bir projede `npm install /path/to/azanair-location-catalog-1.2.0.tgz` ile kurabilirsiniz. Paketi npm’e yayımlamanız gerekmez.
+Arşivi başka bir projede `npm install /path/to/azanair-location-catalog-1.3.0.tgz` ile kurabilirsiniz. Paketi npm’e yayımlamanız gerekmez.

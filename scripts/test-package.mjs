@@ -26,10 +26,14 @@ try {
   writeFileSync(join(temp,"package.json"), JSON.stringify({private:true,type:"module"}));
   npm(temp,"install",join(temp,tar.filename));
   writeFileSync(join(temp,"check.mjs"), `import assert from "node:assert/strict";
-import { locations, createCountryLookup, localizedCity, createLocationSearch } from "@azanair/location-catalog";
+import { locations, createCountryLookup, localizedCity, createLocationSearch, locationNames, displayCity } from "@azanair/location-catalog";
 import manifest from "@azanair/location-catalog/manifest.json" with {type:"json"};
 import { createCountryLookup as direct } from "@azanair/location-catalog/country";
 assert.equal(direct,createCountryLookup);
+import latin from "@azanair/location-catalog/latin.json" with {type:"json"};
+assert.equal(locationNames(locations.find(p => p.id === "629V5")).latin, "Moskva");
+assert.equal(latin["629V5"], "Moskva");
+assert.equal(displayCity(locations.find(p => p.id === "7ZFJZ"),"tr"),"Kumamoto · Japonya");
 assert.equal(locations.length,manifest.counts.districts);
 assert.equal(localizedCity(locations.find(p => p.id === "CANEP"), "tr-TR"), "Kaynaşlı · Düzce · Türkiye");
 assert.equal(createLocationSearch("tr")("m.ereglisi")[0].id, "3P5GT");

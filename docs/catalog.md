@@ -8,7 +8,7 @@ To search by name or ID, open the [calculator](https://azanair.github.io/prayer-
 
 ## Data format
 
-Examples use 1.2.0. [Install with npm](../README.md#install) or [build the package from source](#build-and-verify-locally).
+Examples use 1.3.0. [Install with npm](../README.md#install) or [build the package from source](#build-and-verify-locally).
 
 Each entry in the array has six fields. For example,
 
@@ -49,6 +49,22 @@ regional variants. It uses [language-specific names](../translations.json) by ID
 and falls back to the catalog spelling when no translation is available.
 Country names come from the runtime's Intl.DisplayNames and can vary by ICU
 version. Other valid language tags return the stored label unchanged.
+
+### Local names and Latin spellings
+
+`locationNames` returns the place name without qualifiers. `displayCity` prefers a translation, then the local name if its script matches the locale, then the Latin spelling. It includes region and country qualifiers. The existing `localizedCity` keeps the catalog spelling when no translation exists. Both return `city` for unsupported languages.
+
+```js
+import { locations, locationNames, displayCity } from "@azanair/location-catalog";
+
+const place = locations.find(row => row.id === "629V5");
+const names = locationNames(place);
+console.log(names.local, names.latin); // Москва Moskva
+console.log(names.translations.tr);   // Moskova
+console.log(displayCity(place, "en")); // Moscow · Russia
+```
+
+[Latin spellings](../latin.json) are stored only when different from the local name. They include established spellings and romanizations from different conventions. For 3 records the local script remains unconfirmed, so both fields contain the sourced Latin spelling. Search also matches legacy spellings.
 
 ### Searching names
 
@@ -150,7 +166,7 @@ data attribution in NOTICE when redistributing the catalog.
 
 ## Build and verify locally
 
-From a checkout of this repository at version 1.2.0, run the following with Node.js 24.
+From a checkout of this repository at version 1.3.0, run the following with Node.js 24.
 
 ```sh
 npm ci --ignore-scripts
@@ -159,5 +175,5 @@ npm pack
 ```
 
 Install the generated archive in a separate project with
-`npm install /path/to/azanair-location-catalog-1.2.0.tgz`.
+`npm install /path/to/azanair-location-catalog-1.3.0.tgz`.
 This works without a registry release. The package includes TypeScript declarations.

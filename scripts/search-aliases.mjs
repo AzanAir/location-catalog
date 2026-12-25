@@ -1,3 +1,4 @@
+// Historical 1.2.0 generator. For 1.3.0 use research/build-names.py instead.
 // Feed the original v1.1.0 locations.json on stdin. Never use these names for display.
 import { readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";

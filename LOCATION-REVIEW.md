@@ -4,6 +4,17 @@
 
 [Name review](#120-name-review) · [Time zones](#120-time-zone-corrections) · [Coordinates](#120-coordinate-corrections)
 
+## 1.3.0 names and Aqshi
+
+We reviewed all 8,490 records and changed 443 primary labels since 1.2.0.
+Ban Donkèo, Boro Burgaasa and Khoilik retain their Latin spellings pending
+confirmation of the local script. [Name evidence by ID](https://github.com/AzanAir/location-catalog/blob/v1.3.0/research/names-1.3.csv).
+
+The Almaty qualifier for 5RGVA points to [Ақши (Aqshi) in Ile District](https://www.geonames.org/1484885/).
+We moved the point from 49.33333, 62.93333 to 43.97549, 76.33596 and
+changed Asia/Qostanay to Asia/Almaty. Both observe UTC+5 in 2027.
+[Evidence and comparison of the three candidates](https://github.com/AzanAir/location-catalog/blob/v1.3.0/research/README.md#aqshi-and-the-seasonal-check).
+
 ## 1.2.0 name review
 
 The catalog preserves all IDs and country codes from 1.1.0.

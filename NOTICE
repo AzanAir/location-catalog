@@ -1,4 +1,4 @@
-AzanAir Location Catalog · version 1.2.0
+AzanAir Location Catalog · version 1.3.0
 
 Includes geographic data adapted from GeoNames (https://www.geonames.org/),
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
@@ -24,3 +24,8 @@ No zone polygons are distributed.
 
 Köyceğiz town reference from © OpenStreetMap contributors via
 https://mapcarta.com/29609600 (https://www.openstreetmap.org/copyright).
+
+Version 1.3.0 compares GeoNames alternateNamesV2 with multilingual labels
+from Wikidata (https://www.wikidata.org/, CC0 1.0). Local and Latin spellings
+are edited for display. See research/names-1.3.csv in the source repository
+for place identifiers, exceptions and supporting references.

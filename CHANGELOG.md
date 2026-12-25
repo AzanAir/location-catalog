@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.0 (2026-12-25)
+
+- Add locationNames, displayCity and the latin.json export. Keep the six
+  location fields, all IDs and the localizedCity fallback policy.
+- Review 8,490 primary names, revise 443 labels and expand search to Latin
+  spellings. Retain the sourced Latin spelling for 3 unresolved local scripts.
+- Correct 5RGVA to Ақши (Aqshi) in Ile District, Almaty Region, and use
+  Asia/Almaty instead of Asia/Qostanay. Search still accepts Akshiy.
+- Expand language-specific names for all 12 supported languages.
+
 ## 1.2.0 (2026-12-25)
 
 - Normalize local display names and country labels. Correct 129 representative

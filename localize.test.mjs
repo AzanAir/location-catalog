@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { locations, localizedCity, createLocationSearch } from "./index.mjs";
+import { locations, localizedCity, createLocationSearch, locationNames, displayCity } from "./index.mjs";
 import translations from "./translations.json" with { type: "json" };
 
 const byId = new Map(locations.map(p => [p.id, p]));
@@ -99,9 +99,10 @@ test("search accepts old names, localized labels, IDs and accent-free spelling",
   assert.equal(search("Simbirsk")[0].city.split(" · ")[0], "Ульяновск");
 });
 
-test("all eleven same-name pairs retain separate searchable points", () => {
+test("reviewed same-name pairs retain separate searchable points", () => {
   const search = createLocationSearch("en");
   for (const [a,b] of [
+    ["5NBYB","BXTUY"], ["WNTUP","D5D5B"],
     ["2RMPC","QM34Z"], ["5C3PT","8E7RP"], ["89NFP","LCJPA"], ["8LUZJ","DBA8W"],
     ["8RULA","8SGYJ"], ["ER62F","TVCG4"], ["JTDAC","T96DM"], ["LVH7C","SLTK9"],
     ["MKMCS","NNTRW"], ["RRX7J","YW5E4"], ["SCQ3F","X7QJT"],
@@ -116,6 +117,10 @@ test("all eleven same-name pairs retain separate searchable points", () => {
 test("reviewed names replace historical labels while preserving search", () => {
   const search = createLocationSearch("en");
   for (const [id, oldName, current] of [
+    ["4N4AW", "SOOG", "Согог"],
+    ["4N4AW", "Suoku", "Согог"],
+    ["5NBYB", "Tarhatay", "Ойгор"],
+    ["WNTUP", "Beleu", "Билүү"],
     ["2R69T", "Semenovka", "Кожояр-Ата"],
     ["5KBF2", "Glinkovo", "Ақбастау"],
     ["KSRCS", "Atabay", "Қарнақ"],
@@ -136,7 +141,8 @@ test("follow-up distinguishes places, regional labels and old search names", () 
     ["K8LTR", "Olsnitz", "Moschendorf"],
     ["KNUM4", "Akwa", "Akwa Ibom"],
     ["P5G6T", "St. Veit der Glan", "St. Veit an der Glan"],
-    ["PGQY8", "Sangli", "Sangli"],
+    ["PGQY8", "Sangli", "Soungli"],
+    ["VFYPZ", "Kānpur", "खानपुर"],
     ["LLBBT", "Rezaiyeh", "چاه سیدائی"],
     ["LDKRW", "Koksaray", "Көксарай"],
     ["WPX6X", "Karasu", "Кара-Суу"],
@@ -150,4 +156,92 @@ test("follow-up distinguishes places, regional labels and old search names", () 
   assert.equal(new Set(["WPX6X","WLKWQ","R9ZLM"].map(id => label(id,"en"))).size, 3);
   assert.equal(label("SR7VG", "de"), "Syrakus · Italien");
   assert.equal(label("JP9EY", "es"), "Nagasaki · Japón");
+});
+
+test("every primary name has a Latin form and all 12 display locales resolve", () => {
+  for (const row of locations) {
+    const { local, latin, translations: names } = locationNames(row);
+    assert.equal(local, row.city.split(" · ")[0]);
+    assert.match(latin, /\p{Script=Latin}/u, row.id);
+    assert.equal(latin, latin.trim().normalize("NFC"), row.id);
+    for (const ch of latin) {
+      if (/\p{L}/u.test(ch)) assert.match(ch, /\p{Script=Latin}/u, row.id);
+    }
+    assert.ok(!Object.values(names).includes(local), row.id);
+    for (const language of languages) {
+      const shown = displayCity(row, language);
+      assert.ok(shown && !/undefined|null/.test(shown), row.id);
+      if (row.city.includes(" · ")) {
+        const first = shown.split(" · ")[0];
+        if (names[language]) assert.equal(first, names[language], row.id);
+        else if (["en","tr","es","fr","id","de","ms"].includes(language))
+          assert.equal(first, latin, row.id);
+        else assert.ok(first === local || first === latin, row.id);
+      }
+    }
+  }
+});
+
+test("romanization, language-specific names and historical aliases stay distinct", () => {
+  const search = createLocationSearch();
+  for (const [id, local, latin, en, tr] of [
+    ["629V5","Москва","Moskva","Moscow","Moskova"],
+    ["XPNZV","東京","Tōkyō","Tokyo","Tokyo"],
+    ["35Z5Y","القاهرة","Al-Qāhirah","Cairo","Kahire"],
+    ["PALSX","الرياض","Ar-Riyāḍ","Riyadh","Riyad"],
+    ["2WFPN","Αθήνα","Athína","Athens","Atina"],
+  ]) {
+    const row = byId.get(id);
+    const names = locationNames(row);
+    assert.equal(names.local,local);
+    assert.equal(names.latin,latin);
+    assert.equal(displayCity(row,"en-US").split(" · ")[0],en);
+    assert.equal(displayCity(row,"tr-TR").split(" · ")[0],tr);
+    for (const term of [local,latin,en,tr])
+      assert.ok(search(term).some(r=>r.id===id),term);
+  }
+  assert.equal(displayCity(byId.get("7ZFJZ"),"tr"),"Kumamoto · Japonya");
+  assert.equal(displayCity(byId.get("7ZFJZ"),"ja"),byId.get("7ZFJZ").city);
+  assert.equal(displayCity(byId.get("629V5"),"ru").split(" · ")[0],"Москва");
+  assert.ok(search("Tuytepa").some(r=>r.id==="JJ9AF"));
+  assert.equal(locationNames(byId.get("JJ9AF")).local,"Nurafshon");
+  assert.equal(locationNames(byId.get("NW6VX")).latin,"Kropyvnytskyi");
+  assert.equal(locationNames(byId.get("JLG4N")).local,"Siskiyou");
+});
+
+test("local script follow-up preserves search by the original spelling", () => {
+  const search = createLocationSearch();
+  for (const [id, local, latin] of [
+    ["VFYPZ", "खानपुर", "Khanpur"],
+    ["PGQY8", "Soungli", "Soungli"],
+    ["46KBG", "Ак арал", "Ak-aral"],
+    ["RXAPY", "Хөхтолгой", "Höhtolgoy"],
+    ["KWZAP", "Дунд Уртын байшин", "Dumda Urtaiin Bayshing"],
+    ["6C43T", "Улиаст", "Uliast"],
+    ["7GQAD", "Нарст", "Narst"],
+    ["ACCBW", "रायपुर", "Rāipur"],
+    ["KWBB6", "Ихсүүж", "Ihsüüj"],
+    ["Q6GS3", "Бошкенгаш", "Boshkengash"],
+    ["YJPU5", "Булаг", "Bulag"],
+    ["4N4AW", "Согог", "Sogog"],
+    ["5NBYB", "Ойгор", "Oygor"],
+    ["WNTUP", "Билүү", "Bilüü"],
+    ["RRT73", "Қызық", "Kyzyk"],
+    ["5RGVA", "Ақши", "Aqshi"],
+    ["R42R9", "Khoilik", "Khoilik"],
+  ]) {
+    const names = locationNames(byId.get(id));
+    assert.equal(names.local, local);
+    assert.equal(names.latin, latin);
+    for (const term of [local, latin])
+      assert.ok(search(term).some(row => row.id === id), term);
+  }
+  assert.ok(search("Akshiy").some(row => row.id === "5RGVA"));
+  assert.equal(label("5RGVA", "en"), "Aqshi · Kazakhstan");
+  assert.equal(label("5RGVA", "ru"), "Акши · Казахстан");
+  assert.equal(label("RRT73", "ru"), "Кызык · Казахстан");
+  assert.ok(search("Кызык").some(row => row.id === "RRT73"));
+  assert.equal(label("VFYPZ", "en"), "Khanpur · India");
+  assert.equal(label("PGQY8", "en"), "Soungli · Jammu and Kashmir · India");
+  assert.equal(label("ACCBW", "en"), "Raipur · India");
 });
