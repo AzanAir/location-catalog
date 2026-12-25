@@ -50,10 +50,12 @@ assert.equal(manifest.idNamespace, "azanair");
 assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
 console.log("Verified version", manifest.version, counts);
 
-const example = read("README.md").toString().match(/\x60{3}json\n([\s\S]+?)\n\x60{3}/);
-assert.ok(example, "README needs a location example");
-const sample = JSON.parse(example[1]);
-assert.deepEqual(sample, locations.find(row => row.id === sample.id));
+for (const file of ["README.md", "README.tr.md"]) {
+  const example = read(file).toString().match(/```json\n([\s\S]+?)\n```/);
+  assert.ok(example, file + " needs a location example");
+  const sample = JSON.parse(example[1]);
+  assert.deepEqual(sample, locations.find(row => row.id === sample.id), file);
+}
 const pkg = JSON.parse(read("package.json"));
 assert.equal(pkg.version, manifest.version);
 for (const file of ["translations.json", "search-aliases.json"]) {

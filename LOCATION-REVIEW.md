@@ -1,5 +1,9 @@
 # Reference point review
 
+[Catalog guide](docs/catalog.md) · [Türkçe özet](docs/catalog.tr.md)
+
+[Name review](#120-name-review) · [Time zones](#120-time-zone-corrections) · [Coordinates](#120-coordinate-corrections)
+
 ## 1.2.0 name review
 
 The catalog preserves all IDs and country codes from 1.1.0.

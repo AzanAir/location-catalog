@@ -1,5 +1,7 @@
 # Reproduce the map comparison
 
+[Catalog](../README.md) · [Türkçe](README.tr.md) · [Results](../MAP-AUDIT.md)
+
 [Comparison CSV](compare.csv) lists every row where either map differs from
 the catalog. Empty cells mean no result. CGAZ labels 118 and 129 represent
 Gaza Strip and West Bank. This comparison uses strict polygon interiors.

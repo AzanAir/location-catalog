@@ -1,15 +1,14 @@
-# AzanAir Location Catalog
+# @azanair/location-catalog
 
-[npm package](https://www.npmjs.com/package/@azanair/location-catalog) · [GitHub releases](https://github.com/AzanAir/location-catalog/releases)
+**English** · [Türkçe](README.tr.md)
 
-A searchable list of 8,490 locations with decimal coordinates and 306 IANA
-time zone identifiers. Each point is distinct.
-Different districts can share a name. Each location has one
-representative point. For 28 cities, we used estimates from archived winter
-times checked against the corresponding GeoNames localities (within 4 km).
-These points are approximate and do not identify official calculation sites.
+[![npm](https://img.shields.io/npm/v/@azanair/location-catalog)](https://www.npmjs.com/package/@azanair/location-catalog)
+[![Tests](https://github.com/AzanAir/location-catalog/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/AzanAir/location-catalog/actions/workflows/test.yml)
+[![Code license](https://img.shields.io/badge/Code-MIT-176b61)](LICENSE)
 
-**[locations.json](locations.json)** · [Checksums](manifest.json)
+Look up coordinates, country codes and local time zones for 8,490 city and district records. The catalog works offline and covers 306 IANA time zones and 204 country or territory codes.
+
+[Explore the map](https://azanair.github.io/prayer-times/map.html?lang=en) · [View the JSON](locations.json) · [Version and checksums](manifest.json)
 
 ## Install
 
@@ -17,15 +16,37 @@ These points are approximate and do not identify official calculation sites.
 npm install @azanair/location-catalog@1.2.0
 ```
 
-## Try it
+This ESM package includes TypeScript declarations. Use a runtime with JSON import attributes, such as Node.js 22.12 or later.
 
-Open the [AzanAir calculator](https://azanair.github.io/prayer-times/calculator.html),
-choose **Open a local catalog**, and select the downloaded JSON file.
-Search by name or ID. The file stays in the browser.
+**Version 1.2.0** adds display names in 12 languages and search by legacy names. It keeps all 8,490 IDs and country codes, with 129 coordinate corrections and 10 time zone corrections. [Install 1.2.0 from source](docs/catalog.md#build-and-verify-locally) or [see search examples](docs/catalog.md#searching-names).
 
-## Data format
+## Find Istanbul’s time zone and country code
 
-Each entry in the array has six fields. For example,
+```js
+import {
+  locations,
+  createCountryLookup,
+} from "@azanair/location-catalog";
+
+const city = locations.find(
+  row => row.id === "BJU89"
+);
+console.log(city.timezone);
+// Europe/Istanbul
+
+const countryAt = createCountryLookup(
+  locations
+);
+console.log(countryAt(
+  city.latitude,
+  city.longitude
+));
+// TR
+```
+
+**Different places can share a name.** Match records by `id` and display `city`. Use `timezone` for the date you need, since the UTC offset can change.
+
+## Example record in 1.2.0
 
 ```json
 {
@@ -38,146 +59,20 @@ Each entry in the array has six fields. For example,
 }
 ```
 
-Use the five-character AzanAir ID as the key. IDs are randomly assigned
-from uppercase A–Z and digits 2–9, excluding I and O. Each ID includes at least one letter. Keep them stable across updates. Do not infer location or
-source from their values. Treat `city` as a display label. Latitude is
-positive north and longitude is positive east. The zone identifies the local
-clock rules for the requested date. No UTC offset or prayer calendar is stored.
+## Coverage and limits
 
-## Localized display names
+- Each record has a distinct representative point. It may differ from the city center or an official calculation site.
+- `countryAt` checks exact coordinates first. Without your own boundary data it returns `null` for unmatched points. It never picks the nearest city.
+- To calculate prayer times, pass the coordinates and time zone to [Prayer Times](https://github.com/AzanAir/prayer-times) with a local date and method.
 
-```js
-import { locations, localizedCity } from "@azanair/location-catalog";
+## Explore further
 
-const place = locations.find(row => row.id === "CANEP");
-localizedCity(place, "tr-TR"); // Kaynaşlı · Düzce · Türkiye
-localizedCity(place, "de");    // Kaynaşlı · Düzce · Türkei
-```
+- [Fields, GeoJSON boundaries and offline usage](docs/catalog.md)
+- [Reference point review](LOCATION-REVIEW.md) and [map audit](MAP-AUDIT.md)
+- [Try the calculator](https://azanair.github.io/prayer-times/calculator.html?lang=en) — choose **Open a local catalog** and select the JSON file. The file stays in your browser.
 
-The six fields are unchanged. Display names now use mixed case and Unicode.
-The first component is the local name or an established romanization. Regional
-qualifiers retain their local spelling. Country labels use English by default.
-Use the ID for matching across releases.
-
-The helper accepts tr, en, ar, id, ur, bn, fr, de, ms, fa, ru and es, including
-regional variants. It uses [language-specific names](translations.json) by ID
-and falls back to the catalog spelling when no translation is available.
-Country names come from the runtime's Intl.DisplayNames and can vary by ICU
-version. Other valid language tags return the stored label unchanged.
-
-### Searching names
-
-```js
-import { createLocationSearch, localizedCity } from "@azanair/location-catalog";
-
-const search = createLocationSearch("tr");
-const results = search("m.ereglisi");
-console.log(results.map(row => localizedCity(row, "tr")));
-```
-
-Build the index once per UI language. Search accepts IDs, current names,
-translations and old town names. It ignores case, Latin accents and punctuation.
-Legacy spellings only help find records. Render the returned records with
-`localizedCity` and retain their IDs when multiple points share a label.
-
-## Countries and territories
-
-The catalog contains 204 distinct two-letter codes. We use ISO 3166-1
-alpha-2 codes and the user-assigned XK for Kosovo. The code identifies
-a catalog group, not citizenship. Cyprus uses CY, Svalbard uses SJ and
-Curaçao uses CW. Time zones can be shared across borders. Use the code
-directly instead of parsing the city label or time zone.
-
-## Offline coordinate lookup
-
-```js
-import locations from "./locations.json" with { type: "json" };
-import { createCountryLookup } from "./country.mjs";
-
-const countryAt = createCountryLookup(locations);
-console.log(countryAt(41.007107, 28.972182)); // TR
-```
-
-Exact catalog matches take precedence. Otherwise a point returns null
-unless you pass local boundaries as a second argument. Use a GeoJSON
-FeatureCollection of Polygon or MultiPolygon features with an uppercase
-`properties.countryCode`. Positions are longitude then latitude in the
-file. Supply valid closed rings and split shapes crossing the antimeridian.
-The lookup accepts latitude then longitude. It returns null on polygon
-edges, conflicting matches, unassigned points or ambiguous catalog points.
-For custom GeoJSON, map resolution and
-coastline coverage matter. No nearest-city fallback or network call occurs.
-
-## Use with Node.js
-
-Save the following as `example.mjs` next to the downloaded file. Use Node.js 24.
-
-```js
-import locations from "./locations.json" with { type: "json" };
-
-const location = locations.find(({ id }) => id === "BJU89");
-const time = new Intl.DateTimeFormat("en-GB", {
-  timeZone: location.timezone,
-  dateStyle: "medium",
-  timeStyle: "short"
-});
-console.log(location.city, time.format(new Date()));
-```
-
-For offline prayer calculations, pass the coordinates and timezone to
-[AzanAir Prayer Times](https://github.com/AzanAir/prayer-times) along with a
-local date and an explicit method.
-
-## Reproducibility
-
-Use the version and hashes in [manifest.json](manifest.json) to pin a snapshot. Run `node verify.mjs` from a checkout to verify file hashes,
-identifiers, coordinate ranges, time zones and duplicate records.
-
-## Reference points and limits
-
-Six pairs of locations previously shared coordinates. All six now have
-distinct points. The [location review](LOCATION-REVIEW.md) documents the
-choices, including the following limits.
-
-| ID | Place | How to interpret the point |
-| --- | --- | --- |
-| QK8QG | Horst, Germany | The point refers to Heinsberg. Hückelhoven also has a Horst. |
-| AXHY6 | Mabula, South Africa | The point represents the farm. |
-| K4NCS | Amur Oblast, Russia | Regional reference at 54° N, 128° E. Use Asia/Yakutsk (UTC+9 in 2027). |
-| U3YA6 | Marl-Hamm, Germany | The label supports Marl. Haltern also has a Hamm. |
-| SXHWY | Pingxiang, Jiangxi, China | The stored point represents the city. |
-
-## Local ESM package
-
-Use a runtime supporting JSON import attributes, such as Node 22.12+.
-
-```js
-import { locations, createCountryLookup } from "@azanair/location-catalog";
-const countryAt = createCountryLookup(locations);
-const { latitude, longitude } = locations[0];
-console.log(countryAt(latitude, longitude));
-```
-
-No polygon data is bundled. See the [map audit](MAP-AUDIT.md)
-for coverage and known disagreements. Code is MIT. Keep the geographic
-data attribution in NOTICE when redistributing the catalog.
-
-
-## Build and verify locally
-
-```sh
-npm ci --ignore-scripts
-npm run check
-npm pack
-```
-
-Install the generated archive in a separate project with
-`npm install /path/to/azanair-location-catalog-1.2.0.tgz`.
-This works without a registry release. The package includes TypeScript declarations.
-
+Code and declarations use [MIT](LICENSE). When redistributing the data, keep the [NOTICE](NOTICE) credits for GeoNames (CC BY 4.0) and the additional regional reference.
 
 ## Project
 
-[Contributing](CONTRIBUTING.md) · [Changes](CHANGELOG.md) · [Security](SECURITY.md)
-
-Code and declarations are MIT. See [NOTICE](NOTICE) for GeoNames CC BY 4.0 attribution and the additional regional reference.
+[Releases](https://github.com/AzanAir/location-catalog/releases) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)

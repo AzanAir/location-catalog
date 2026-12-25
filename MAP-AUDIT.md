@@ -1,5 +1,9 @@
 # Country lookup audit · catalog 1.2.0
 
+[Catalog guide](docs/catalog.md) · [Türkçe özet](docs/catalog.tr.md)
+
+[Map comparison](#second-map-check) · [Settlement review](#settlement-review)
+
 ## 1.2.0 after the coordinate review
 
 Natural Earth agrees on 8,301 of 8,490 points, with 52 other codes and
