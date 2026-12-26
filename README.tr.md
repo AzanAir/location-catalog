@@ -13,12 +13,12 @@
 ## Kurulum
 
 ```sh
-npm install @azanair/location-catalog@1.3.1
+npm install @azanair/location-catalog@1.4.0
 ```
 
 ESM paketi TypeScript türlerini içerir. JSON içe aktarma özniteliklerini destekleyen Node.js 22.12 veya üzerini kullanın.
 
-**1.3.0** ile yerel adı ve Latin harfli yazımı ayrı ayrı alabilirsiniz. 8.490 kaydın kimliği ve ülke kodu korundu. Almatı bölgesindeki Ақши (Aqshi) köyünün koordinatlarını ve saat dilimini düzelttik. [Adları gösterme ve arama](docs/catalog.tr.md#yerelleştirilmiş-adlar).
+**1.4.0** ile aynı adlı konumları ayırt etmek için `createCityLabeler` kullanabilirsiniz. Altı konumun koordinatları güncellendi. 8.490 kimlik, ülke kodu ve saat dilimi korundu. [Konum incelemesi](LOCATION-REVIEW.md)
 
 8.490 kaydın [değişikliklerini ve kaynaklarını](https://docs.azanair.com/catalog?lang=tr) inceleyebilirsiniz. Yerel ad ve Latin yazımı için `locationNames(row)`, seçilen dilde gösterim için `displayCity(row, locale)` kullanın. `localizedCity` önceki davranışını korur.
 

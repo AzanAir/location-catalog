@@ -19,6 +19,8 @@ def write_table(name, data):
 locations = release("locations.json")
 prior = release("translations.json")
 aliases = release("search-aliases.json")
+historical = json.loads((root/"research/legacy-search.json").read_text())
+assert historical.keys() <= {row["id"] for row in locations}
 languages = "tr en ar id ur bn fr de ms fa ru es".split()
 with (root/"research/names-1.3.csv").open() as stream:
     rows = list(csv.DictReader(stream))
@@ -40,6 +42,26 @@ for row, point in zip(rows, locations, strict=True):
     if k == "5RGVA":
         assert row["geonames"] == "1484885" and row["country"] == "KZ"
         point.update(latitude=43.97549, longitude=76.33596, timezone="Asia/Almaty")
+    # The earlier Seattle point falls inside a Census water polygon.
+    if k == "3Y23L":
+        assert row["geonames"] == "5809844" and row["country"] == "US"
+        point.update(latitude=47.60621, longitude=-122.33207)
+    # Reviewed settlement points and district centre, see LOCATION-REVIEW.md.
+    if k == "NU4FZ":
+        assert (point["latitude"], point["longitude"]) == (-7.75887, 147.59304)
+        point.update(latitude=-7.75854, longitude=147.59593)
+    if k == "QWGZH":
+        assert (point["latitude"], point["longitude"]) == (1.366923, 103.801292)
+        point.update(latitude=1.28967, longitude=103.85007)
+    if k == "QXCX7":
+        assert (point["latitude"], point["longitude"]) == (49.066497, 9.002111)
+        point.update(latitude=49.04839, longitude=8.9975)
+    if k == "NJCPV":
+        assert (row["geonames"], point["timezone"]) == ("3153823", "Europe/Oslo")
+        point.update(latitude=68.79833, longitude=16.54165)
+    if k == "ERCVS":
+        assert (row["geonames"], point["timezone"]) == ("640893", "Europe/Helsinki")
+        point.update(latitude=66.10856, longitude=28.17186)
     point["city"] = " · ".join([local,*rest])
     if local != roman:
         latin[k] = roman
@@ -48,7 +70,7 @@ for row, point in zip(rows, locations, strict=True):
         translations[k] = values
     # Keep every former spelling available to search, even after a rename.
     keys = {local,roman,*values.values()}
-    old = [aliases.get(k),base,*prior.get(k,{}).values()]
+    old = [aliases.get(k),base,*prior.get(k,{}).values(),historical.get(k)]
     terms = list(dict.fromkeys(v for v in old if v and v not in keys))
     if terms:
         aliases[k] = " ".join(terms)
@@ -60,7 +82,7 @@ write_table("translations.json",translations)
 write_table("latin.json",latin)
 (root/"search-aliases.json").write_text(json.dumps(aliases,ensure_ascii=False,indent=2)+"\n")
 manifest = release("manifest.json")
-manifest["version"] = "1.3.0"
+manifest["version"] = json.loads((root/"package.json").read_text())["version"]
 manifest["sha256"]["latin.json"] = ""
 for file in manifest["sha256"]:
     manifest["sha256"][file] = hashlib.sha256((root/file).read_bytes()).hexdigest()

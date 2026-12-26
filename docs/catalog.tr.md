@@ -21,7 +21,7 @@ Beş karakterli kimlikler rastgele atanır. A–Z harfleri (I ve O hariç) ve 2�
 
 ## Yerelleştirilmiş adlar
 
-Aşağıdaki iki örnek için [1.3.1 sürümünü kurun](../README.tr.md#kurulum). Kayıtların altı alanı değişmedi. Adlar artık Unicode karakterleriyle ve büyük, küçük harflerle saklanır. İlk bölüm yerel adı veya yerleşik Latin harfli yazımı içerir. Bölge adlarının yerel yazımı korunur. Ülke etiketleri varsayılan olarak İngilizcedir. Sürümler arasında kimlikle eşleştirin.
+Aşağıdaki iki örnek için [1.4.0 sürümünü kurun](../README.tr.md#kurulum). Kayıtların altı alanı değişmedi. Adlar artık Unicode karakterleriyle ve büyük, küçük harflerle saklanır. İlk bölüm yerel adı veya yerleşik Latin harfli yazımı içerir. Bölge adlarının yerel yazımı korunur. Ülke etiketleri varsayılan olarak İngilizcedir. Sürümler arasında kimlikle eşleştirin.
 
 ```js
 import { locations, localizedCity } from "@azanair/location-catalog";
@@ -52,14 +52,17 @@ console.log(displayCity(place, "en")); // Moscow · Russia
 ## Arama
 
 ```js
-import { createLocationSearch, localizedCity } from "@azanair/location-catalog";
+import { createLocationSearch, createCityLabeler } from "@azanair/location-catalog";
 
 const search = createLocationSearch("tr");
 const results = search("m.ereglisi");
-console.log(results.map(row => localizedCity(row, "tr")));
+const label = createCityLabeler("tr");
+console.log(results.map(label));
 ```
 
-Her arayüz dili için dizini bir kez oluşturun. Kimlik, güncel ad, çeviri veya eski yer adıyla arama yapabilirsiniz. Arama büyük ve küçük harfleri, Latin harflerindeki aksanları ve noktalama işaretlerini ayırt etmez. Eski adlar yalnızca arama içindir. Sonuçları localizedCity ile gösterin. Aynı adı taşıyan yerlerin kimliklerini ayrı tutun.
+Her arayüz dili için dizini bir kez oluşturun. Kimlik, güncel ad, çeviri veya eski yer adıyla arama yapabilirsiniz. Arama büyük ve küçük harfleri, Latin harflerindeki aksanları ve noktalama işaretlerini ayırt etmez. Eski adlar yalnızca arama içindir. Önce tam kimlik, ardından tam yer adı, ad başlangıcı, tam bölge veya ülke ve diğer kısmi eşleşmeler gelir. Aynı grupta katalog sırası korunur.
+
+Seçim listesi için her dilde bir kez `createCityLabeler` çağırın. Yalnızca aynı görünen etiketlere koordinat ve kimlik ekler. Seçimi kaydederken `row.id` kullanın.
 
 ## Koordinattan ülke bulma
 
@@ -105,7 +108,7 @@ console.log(city.city, format.format(new Date()));
 
 ## Kaynak koddan kurulum
 
-1.3.1 kaynak kodunu indirin ve depo kökünde Node.js 24 kullanın.
+1.4.0 kaynak kodunu indirin ve depo kökünde Node.js 24 kullanın.
 
 Aynı veriyi kullanmak için [manifest.json](../manifest.json) içindeki sürümü ve dosya özetlerini sabitleyin. Depo kökünde `node verify.mjs` ile dosya özetlerini, kimlikleri, koordinat aralıklarını, saat dilimlerini ve yinelenen kayıtları kontrol edin.
 
@@ -115,4 +118,4 @@ npm run check
 npm pack
 ```
 
-Arşivi başka bir projede `npm install /path/to/azanair-location-catalog-1.3.1.tgz` ile kurabilirsiniz. Paketi npm’e yayımlamanız gerekmez.
+Arşivi başka bir projede `npm install /path/to/azanair-location-catalog-1.4.0.tgz` ile kurabilirsiniz. Paketi npm’e yayımlamanız gerekmez.

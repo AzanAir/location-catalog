@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.4.0 (2026-12-27)
+
+- Update Harstad and Posio to settlement points. Saved IDs and time zones stay unchanged.
+
+- Use land references in Morobe and Singapore and the named district in Güglingen-Eibensbach. See [reference point review](LOCATION-REVIEW.md).
+
+- Rank search matches by ID and place name. Add createCityLabeler for ambiguous selection labels. Keep all 8,490 IDs, country codes and time zones.
+- Move Seattle from water to its GeoNames city point. Restore the full local name of Tuxtla Gutiérrez and 21 historical search entries.
+
 ## 1.3.1 (2026-12-25)
 
 - Update documentation links and the npm homepage to docs.azanair.com. All 8,490 locations, IDs, names, time zones and lookup behavior are unchanged.

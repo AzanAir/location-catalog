@@ -121,3 +121,32 @@ test("district seats and retained namesakes have distinct reference points", () 
     assert.deepEqual([row.latitude,row.longitude],[lat,lon],id);
   }
 });
+
+test("every ID and country pair from the first 8,490-row release is retained", async () => {
+  const { createHash } = await import("node:crypto");
+  // v1.1.0, sorted so reordering or relabeling does not break the check.
+  const pairs = locations.map(row => row.id + " " + row.countryCode).sort();
+  assert.equal(createHash("sha256").update(pairs.join("\n")).digest("hex"),
+    "100b71dcf7c577ab9d7f110cbc5d0c57a75added45685bb6997bb33459f7646d");
+});
+
+test("Seattle uses the land reference instead of the offshore point", () => {
+  const row = locations.find(r => r.id === "3Y23L");
+  assert.deepEqual([row.latitude, row.longitude, row.timezone],
+    [47.60621, -122.33207, "America/Los_Angeles"]);
+});
+
+test("reviewed settlement and district points retain their IDs and clocks", () => {
+  for (const [id, countryCode, timezone, latitude, longitude] of [
+    ["NMV5Q", "RU", "Europe/Moscow", 67.615433, 33.67265],
+    ["NJCPV", "NO", "Europe/Oslo", 68.79833, 16.54165],
+    ["ERCVS", "FI", "Europe/Helsinki", 66.10856, 28.17186],
+    ["NU4FZ", "PG", "Pacific/Port_Moresby", -7.75854, 147.59593],
+    ["QWGZH", "SG", "Asia/Singapore", 1.28967, 103.85007],
+    ["QXCX7", "DE", "Europe/Berlin", 49.04839, 8.9975],
+  ]) {
+    const row = locations.find(r => r.id === id);
+    assert.deepEqual([row.countryCode, row.timezone, row.latitude, row.longitude],
+      [countryCode, timezone, latitude, longitude], id);
+  }
+});

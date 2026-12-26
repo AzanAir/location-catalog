@@ -8,7 +8,7 @@ To search by name or ID, open the [calculator](https://docs.azanair.com/calculat
 
 ## Data format
 
-Examples use 1.3.1. [Install with npm](../README.md#install) or [build the package from source](#build-and-verify-locally).
+Examples use 1.4.0. [Install with npm](../README.md#install) or [build the package from source](#build-and-verify-locally).
 
 Each entry in the array has six fields. For example,
 
@@ -69,17 +69,19 @@ console.log(displayCity(place, "en")); // Moscow · Russia
 ### Searching names
 
 ```js
-import { createLocationSearch, localizedCity } from "@azanair/location-catalog";
+import { createLocationSearch, createCityLabeler } from "@azanair/location-catalog";
 
 const search = createLocationSearch("tr");
 const results = search("m.ereglisi");
-console.log(results.map(row => localizedCity(row, "tr")));
+const label = createCityLabeler("tr");
+console.log(results.map(label));
 ```
 
 Build the index once per UI language. Search accepts IDs, current names,
 translations and old town names. It ignores case, Latin accents and punctuation.
-Legacy spellings only help find records. Render the returned records with
-`localizedCity` and retain their IDs when multiple points share a label.
+Legacy spellings only help find records. Results rank exact IDs first, followed by exact place names, name prefixes, exact region or country names and other partial matches. Ties keep catalog order.
+
+Build `createCityLabeler` once per locale for a selection list. It appends coordinates and the ID only to labels shared by multiple records. Store the selected `row.id`.
 
 ## Countries and territories
 
@@ -166,7 +168,7 @@ data attribution in NOTICE when redistributing the catalog.
 
 ## Build and verify locally
 
-From a checkout of this repository at version 1.3.1, run the following with Node.js 24.
+From a checkout of this repository at version 1.4.0, run the following with Node.js 24.
 
 ```sh
 npm ci --ignore-scripts
@@ -175,5 +177,5 @@ npm pack
 ```
 
 Install the generated archive in a separate project with
-`npm install /path/to/azanair-location-catalog-1.3.1.tgz`.
+`npm install /path/to/azanair-location-catalog-1.4.0.tgz`.
 This works without a registry release. The package includes TypeScript declarations.

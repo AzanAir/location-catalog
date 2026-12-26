@@ -145,8 +145,9 @@ keeps the first name component from 1.2.0 in `base`. The ID column is
 
 Run `python3 research/build-names.py` from a checkout with the v1.2.0 tag
 and Python 3.11+. It rebuilds the public name files and SHA-256 values
-without network access. The reviewed CSV is the source of truth for this
-step. Repeating the original source queries can return different labels.
+without network access. The reviewed CSV supplies names. The generator also applies the Seattle, Morobe, Singapore and Eibensbach
+point corrections and historical terms in legacy-search.json. The latter are for
+search only. Use the tagged checkout to reproduce an older version. Repeating the original source queries can return different labels.
 Run `npm run check` after regenerating the files.
 
 [Local-script follow-up](follow-up-19.csv) records the 19 initially unresolved

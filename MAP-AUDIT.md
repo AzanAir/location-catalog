@@ -4,6 +4,14 @@
 
 [Map comparison](#second-map-check) · [Settlement review](#settlement-review)
 
+## Follow-up after 1.3.1
+
+After moving [Seattle](LOCATION-REVIEW.md) to its land reference,
+Natural Earth agrees on 8,302 records and CGAZ on 8,401. Both maps
+agree on 8,235 of the 8,490 points. Seattle was the only change to
+the list of exceptions in the source file `research/compare.csv`. Previous results below
+refer to their respective releases.
+
 ## 1.2.0 after the coordinate review
 
 Natural Earth agrees on 8,301 of 8,490 points, with 52 other codes and

@@ -33,3 +33,14 @@ v1.2.0 etiketi bulunan bir kopyada Python 3.11 veya üzeriyle `python3 research/
 - [Tüm kayıtların karşılaştırması](point-audit.csv) 1.1.0 ve 1.2.0 sürümlerini kimlik üzerinden eşleştirir. 8.490 noktanın tamamı seçilen saat diliminin içinde kalır. 12 nokta ikinci bir çokgenin de içindedir.
 
 [Ayrıntılı yöntem ve yeniden çalıştırma komutları](README.md#full-catalog-audit) · [Saat dilimi kararları](../LOCATION-REVIEW.md#120-time-zone-corrections)
+
+## 1.3.1 sonrası denetim
+
+Seattle noktasını iki ülke haritası ve King County su alanı verisiyle kontrol ettik.
+[Konum incelemesinde](../LOCATION-REVIEW.md) koordinatlar ve kaynaklar açıklanıyor.
+`build-names.py` ayrıca `legacy-search.json` içindeki eski yazımları arama dizinine ekler.
+Eski sürümleri üretmek için ilgili Git etiketini kullanın.
+
+Morobe, Singapur ve Eibensbach düzeltmeleri de üreticide uygulanır. Eski ve yeni
+koordinatlar ile kaynaklar LOCATION-REVIEW.md dosyasındadır. Önceki inceleme
+tabloları o tarihteki kararları gösterir.

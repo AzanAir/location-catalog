@@ -4,6 +4,48 @@
 
 [Name review](#120-name-review) · [Time zones](#120-time-zone-corrections) · [Coordinates](#120-coordinate-corrections)
 
+## Follow-up after 1.3.1
+
+Use geography to select a settlement point. A smaller prayer-time
+difference alone does not establish a location's identity or accuracy.
+The two GeoNames settlement points below are also close to the mapped
+[Harstad town hall](https://mapcarta.com/W103083561) (about 100 m) and
+[Posio town hall](https://mapcarta.com/W150682851) (about 240 m).
+
+| Air ID | Place | Previous latitude, longitude | Revised latitude, longitude |
+| --- | --- | --- | --- |
+| NJCPV | [Harstad](https://www.geonames.org/3153823/harstad.html) | 68.784817, 16.574323 | 68.79833, 16.54165 |
+| ERCVS | [Posio](https://www.geonames.org/640893/posio.html) | 66.08947, 28.120148 | 66.10856, 28.17186 |
+
+NMV5Q stays at 67.615433, 33.67265 in [Kirovsk, Murmansk Oblast](https://www.geonames.org/548391/).
+The 2027 calendar for district 16010 may refer to a [different Kirovsk](https://www.geonames.org/548392/kirovsk.html).
+The source label has no regional qualifier. Keep that pairing under review.
+
+Three earlier corrections preserve the Air IDs, names, country codes and time zones.
+These are geographic references, not published calculation coordinates.
+
+| ID | Previous latitude, longitude | Revised latitude, longitude | Evidence |
+| --- | --- | --- | --- |
+| NU4FZ | −7.75887, 147.59304 | −7.75854, 147.59593 | The [Morobe town marker](https://mapcarta.com/16526620) is on land near [Morobe Station](https://en.wikipedia.org/wiki/Morobe_Rural_LLG). |
+| QWGZH | 1.366923, 103.801292 | 1.28967, 103.85007 | The single city-state entry now uses the [Singapore city point](https://www.geonames.org/1880252/singapore.html) in the [Downtown Core](https://www.ura.gov.sg/guidelines/urban-design/downtown-core/). |
+| QXCX7 | 49.066497, 9.002111 | 49.04839, 8.9975 | The old point represented the municipal seat. The name specifies [Eibensbach](https://www.wikidata.org/wiki/Q1301131), also located [south of the seat](https://mapcarta.com/18211156). |
+
+[ESA WorldCover](https://esa-worldcover.org/en/data-access) 2020 v100 and 2021 v200 both
+classify the old Morobe and Singapore pixels as permanent water (80), the new ones
+as grassland (30) and both German points as built-up (50). Land cover alone cannot
+identify a settlement. Both country map comparisons were repeated with unchanged results.
+Historical research tables retain the original review decisions.
+
+Seattle (3Y23L) previously used 47.600455, −122.3462677. Both country maps
+missed this point. The [2025 Census King County water polygons](https://www2.census.gov/geo/tiger/TIGER2025/AREAWATER/tl_2025_53033_areawater.zip)
+place it in the Salish Sea. The [Seattle city point](https://www.geonames.org/5809844/seattle.html)
+at 47.60621, −122.33207 falls outside the water polygons. Keep America/Los_Angeles.
+The point is a geographic reference. It does not identify a prayer authority's observation site.
+
+C984L now displays [Tuxtla Gutiérrez](https://tuxtla.gob.mx/Aviso-de-privacidad)
+in full. Its existing municipal point and America/Mexico_City remain unchanged.
+The shorter spelling remains searchable.
+
 ## 1.3.0 names and Aqshi
 
 We reviewed all 8,490 records and changed 443 primary labels since 1.2.0.

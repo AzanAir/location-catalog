@@ -15,3 +15,4 @@ export function locationNames(location: Location): LocationNames;
 export function displayCity(location: Location, locale: string): string;
 export function localizedCity(location: Location, locale: string): string;
 export function createLocationSearch(locale?: string): (query: string) => Location[];
+export function createCityLabeler(locale?: string): (row: Location) => string;

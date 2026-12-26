@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { locations, localizedCity, createLocationSearch, locationNames, displayCity } from "./index.mjs";
+import { locations, localizedCity, createLocationSearch, createCityLabeler, locationNames, displayCity } from "./index.mjs";
 import translations from "./translations.json" with { type: "json" };
 
 const byId = new Map(locations.map(p => [p.id, p]));
@@ -244,4 +244,39 @@ test("local script follow-up preserves search by the original spelling", () => {
   assert.equal(label("VFYPZ", "en"), "Khanpur · India");
   assert.equal(label("PGQY8", "en"), "Soungli · Jammu and Kashmir · India");
   assert.equal(label("ACCBW", "en"), "Raipur · India");
+});
+
+test("exact city names precede districts without removing other matches", () => {
+  const search = createLocationSearch("tr");
+  for (const term of ["İstanbul", "Ankara", "İzmir", "Iğdır"]) {
+    const results = search(term);
+    assert.ok(results.length > 1);
+    assert.equal(displayCity(results[0], "tr"), term + " · Türkiye");
+    assert.equal(search(results[0].id.toLowerCase())[0], results[0]);
+    assert.equal(new Set(results).size, results.length);
+  }
+  assert.equal(search("  izmir  ")[0], search("İzmir")[0]);
+  assert.ok(search("ankara evren").some(row => row.city.startsWith("Evren · ")));
+});
+
+test("selection labels distinguish every catalog ID in each supported language", () => {
+  for (const language of languages) {
+    const format = createCityLabeler(language);
+    assert.equal(new Set(locations.map(format)).size, locations.length);
+    assert.equal(format(byId.get("T98RR")), displayCity(byId.get("T98RR"), language));
+  }
+  const format = createCityLabeler("tr");
+  assert.match(format(byId.get("2RMPC")), /34\.691802, 135\.50506 · 2RMPC$/);
+});
+
+test("historical spellings stay searchable without confusing Kaédi and Zouérat", async () => {
+  const { default: historical } = await import("./research/legacy-search.json", { with: { type: "json" } });
+  const search = createLocationSearch("tr");
+  for (const [id, term] of Object.entries(historical))
+    assert.ok(search(term).some(row => row.id === id), id);
+  for (const [term, id] of [["Semerkand","KFMB4"], ["Çobanbey","WKKL8"], ["Cinderes","Z7RVL"],
+    ["Tuxtla Gutierrez","C984L"], ["Kaedi","VJKGY"], ["Zouerate","R64U3"]])
+    assert.ok(search(term).some(row => row.id === id), term);
+  assert.ok(!search("Zouerate").some(row => row.id === "VJKGY"));
+  assert.equal(locationNames(byId.get("C984L")).local, "Tuxtla Gutiérrez");
 });
