@@ -1,6 +1,7 @@
 {
   "name": "@azanair/location-catalog",
-  "version": "1.4.0",
+  "version": "1.4.1",
+  "private": true,
   "description": "Search city and district names offline in 12 languages and look up coordinates, IANA time zones and country codes.",
   "type": "module",
   "license": "SEE LICENSE IN NOTICE",

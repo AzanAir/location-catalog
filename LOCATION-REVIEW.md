@@ -4,6 +4,27 @@
 
 [Name review](#120-name-review) · [Time zones](#120-time-zone-corrections) · [Coordinates](#120-coordinate-corrections)
 
+## Settlement review after 1.4.0
+
+We use the GeoNames populated place for each city. Distances below are
+great-circle distances to independent civic landmarks, rounded to metres.
+The landmarks help distinguish the centre from outlying neighbourhoods.
+Neither city has a unique calculation point.
+
+| ID | Settlement | Previous point | Revised point | Landmark distance, old → new |
+| --- | --- | --- | --- | --- |
+| WP2YG | [Bodø](https://www.geonames.org/3160881/) | 67.277773, 14.394943 | 67.28267, 14.37513 | [Town hall](https://mapcarta.com/W152828839) 802 → 356 m |
+| 3EBFT | [Murmansk](https://www.geonames.org/524305/) | 69.016856, 33.115506 | 68.96778, 33.09922 | [Five Corners Square](https://mapcarta.com/W742804848) 5,386 → 1,019 m |
+
+The [Bodø municipal office](https://bodo.kommune.no/om-bodo-kommune/kontakt-oss/)
+and [Murmansk city centre](https://www.citymurmansk.ru/novosti/?newsid=28705)
+provide context for the landmark checks. The time zones and IDs stay unchanged.
+
+NMV5Q stays at 67.615433, 33.67265 in [Kirovsk, Murmansk Oblast](https://www.geonames.org/548391/).
+The Diyanet district 16010 comparison uses a separate reference for
+[Kirovsk, Leningrad Oblast](https://www.geonames.org/548392/).
+That reference does not reuse the saved location ID.
+
 ## Follow-up after 1.3.1
 
 Use geography to select a settlement point. A smaller prayer-time
@@ -16,10 +37,6 @@ The two GeoNames settlement points below are also close to the mapped
 | --- | --- | --- | --- |
 | NJCPV | [Harstad](https://www.geonames.org/3153823/harstad.html) | 68.784817, 16.574323 | 68.79833, 16.54165 |
 | ERCVS | [Posio](https://www.geonames.org/640893/posio.html) | 66.08947, 28.120148 | 66.10856, 28.17186 |
-
-NMV5Q stays at 67.615433, 33.67265 in [Kirovsk, Murmansk Oblast](https://www.geonames.org/548391/).
-The 2027 calendar for district 16010 may refer to a [different Kirovsk](https://www.geonames.org/548392/kirovsk.html).
-The source label has no regional qualifier. Keep that pairing under review.
 
 Three earlier corrections preserve the Air IDs, names, country codes and time zones.
 These are geographic references, not published calculation coordinates.

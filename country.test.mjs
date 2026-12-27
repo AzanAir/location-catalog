@@ -138,6 +138,8 @@ test("Seattle uses the land reference instead of the offshore point", () => {
 
 test("reviewed settlement and district points retain their IDs and clocks", () => {
   for (const [id, countryCode, timezone, latitude, longitude] of [
+    ["3EBFT", "RU", "Europe/Moscow", 68.96778, 33.09922],
+    ["WP2YG", "NO", "Europe/Oslo", 67.28267, 14.37513],
     ["NMV5Q", "RU", "Europe/Moscow", 67.615433, 33.67265],
     ["NJCPV", "NO", "Europe/Oslo", 68.79833, 16.54165],
     ["ERCVS", "FI", "Europe/Helsinki", 66.10856, 28.17186],
