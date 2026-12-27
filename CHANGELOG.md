@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.4.1 (unreleased)
+## 1.4.1 (2026-12-27)
 
 - Use settlement points for Bodø and Murmansk. Preserve all location IDs,
   country codes and time zones. See the [geographic review](LOCATION-REVIEW.md).
