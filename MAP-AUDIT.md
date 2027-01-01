@@ -4,6 +4,14 @@
 
 [Map comparison](#second-map-check) · [Settlement review](#settlement-review)
 
+## 1.4.2 candidate
+
+Natural Earth agrees on 8,301 points and CGAZ on 8,401. Both agree on
+8,234. Only [George Town](LOCATION-REVIEW.md#web-review-142-candidate) changed
+classification since 1.4.1. Natural Earth returns no polygon there,
+while CGAZ reports Australia. All 8,490 exact catalog lookups still
+return the catalog country.
+
 ## Follow-up after 1.3.1
 
 After moving [Seattle](LOCATION-REVIEW.md) to its land reference,

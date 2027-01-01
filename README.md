@@ -13,12 +13,12 @@ Look up coordinates, country codes and local time zones for 8,490 city and distr
 ## Install
 
 ```sh
-npm install @azanair/location-catalog@1.4.1
+npm install @azanair/location-catalog@1.4.2
 ```
 
 This ESM package includes TypeScript declarations. Use a runtime with JSON import attributes, such as Node.js 22.12 or later.
 
-**1.4.1** updates the reference points for Bodø and Murmansk. All 8,490 IDs, names, country codes and time zones are unchanged. [Point review](LOCATION-REVIEW.md)
+**1.4.2** corrects eleven reference points and distinguishes the two Altay aliases in regional searches. All 8,490 IDs, names, country codes and time zones are unchanged. [Point review](LOCATION-REVIEW.md)
 
 Browse the [changes and sources](https://docs.azanair.com/catalog?lang=en) for all 8,490 records. Use `locationNames(row)` for the local and Latin forms, or `displayCity(row, locale)` for a localized label. The previous `localizedCity` behavior is preserved.
 
@@ -48,7 +48,7 @@ console.log(countryAt(
 
 **Different places can share a name.** Match records by `id` and display `city`. Use `timezone` for the date you need, since the UTC offset can change.
 
-## Example record in 1.4.1
+## Example record in 1.4.2
 
 ```json
 {

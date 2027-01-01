@@ -13,12 +13,12 @@
 ## Kurulum
 
 ```sh
-npm install @azanair/location-catalog@1.4.1
+npm install @azanair/location-catalog@1.4.2
 ```
 
 ESM paketi TypeScript türlerini içerir. JSON içe aktarma özniteliklerini destekleyen Node.js 22.12 veya üzerini kullanın.
 
-**1.4.1** sürümünde Bodø ve Murmansk koordinatları güncellendi. 8.490 konumun kimlikleri, adları, ülke kodları ve saat dilimleri korundu. [Konum incelemesi](LOCATION-REVIEW.md)
+**1.4.2** sürümünde 11 konumun koordinatları düzeltildi. Bölge belirtilen aramalarda iki Altay kaydı ayırt ediliyor. 8.490 konumun kimlikleri, adları, ülke kodları ve saat dilimleri korundu. [Konum incelemesi](LOCATION-REVIEW.md)
 
 8.490 kaydın [değişikliklerini ve kaynaklarını](https://docs.azanair.com/catalog?lang=tr) inceleyebilirsiniz. Yerel ad ve Latin yazımı için `locationNames(row)`, seçilen dilde gösterim için `displayCity(row, locale)` kullanın. `localizedCity` önceki davranışını korur.
 
@@ -48,7 +48,7 @@ console.log(countryAt(
 
 **Aynı adı taşıyan yerler olabilir.** Kayıtları `id` ile eşleştirin. `city` alanını ekranda gösterin. Saat farkı tarihe göre değişebildiği için yerel saati hesaplarken `timezone` kullanın.
 
-## 1.4.1 sürümünden örnek kayıt
+## 1.4.2 sürümünden örnek kayıt
 
 ```json
 {

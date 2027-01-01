@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.2 (2027-01-01)
+
+- Distinguish the two historical Altay aliases when a search includes Govi Altay or Bayan Ölgii. Both remain discoverable by Altay alone.
+
+- Correct eleven [reference points](LOCATION-REVIEW.md#web-review-142-candidate).
+  Preserve all 8,490 IDs, labels, country codes and time zones.
+
 ## 1.4.1 (2026-12-27)
 
 - Use settlement points for Bodø and Murmansk. Preserve all location IDs,

@@ -19,5 +19,7 @@ if(output) writeFileSync(output,JSON.stringify(conflicts,null,2));
 const combined=createCountryLookup(locations,boundaries);
 for (const p of locations) assert.equal(combined(p.latitude,p.longitude),p.countryCode);
 assert.ok(!conflicts.some(row => row.id === "3Y23L"), "Seattle must be on land");
-assert.equal(conflicts.length,188);
-assert.equal(conflicts.filter(c=>c.onMap===null).length,136);
+// George Town is on the Tamar estuary and is covered by CGAZ.
+assert.equal(conflicts.find(row => row.id === "PTELT")?.onMap, null);
+assert.equal(conflicts.length,189);
+assert.equal(conflicts.filter(c=>c.onMap===null).length,137);

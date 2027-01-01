@@ -4,6 +4,34 @@
 
 [Name review](#120-name-review) · [Time zones](#120-time-zone-corrections) · [Coordinates](#120-coordinate-corrections)
 
+## Web review, 1.4.2 candidate
+
+The source ledger `research/web-point-corrections.csv` records the old
+and new coordinates, settlement evidence and additional context for eleven
+changes. Historical qualifiers disambiguate Villach and Negotino.
+For Braunschweig, MKMCS uses the city's published reference at the
+Andreas church tower. NNTRW retains its existing town point. Neither ID
+is redirected. The [map check](MAP-AUDIT.md) covers the coastal case.
+The older point audits below describe the releases they tested.
+
+| ID | Place | New point | Check |
+|---|---|---|---|
+| 462DK | Burg bei Magdeburg | [52.27152, 11.85493](https://www.geonames.org/2941501/) | [Locality](https://mapcarta.com/18228680) |
+| 4MPVN | Saint-Dizier | [48.63773, 4.94892](https://www.geonames.org/2980816/) | [Locality](https://en.wikipedia.org/wiki/Saint-Dizier) |
+| 5XV3K | Lille Næstved | [55.22955, 11.73885](https://www.geonames.org/2617670/) | [Locality](https://mapcarta.com/da/17581018) |
+| 65PTU | Велес | [41.71719, 21.77196](https://www.geonames.org/785058/) | [Locality](https://mapcarta.com/Veles) |
+| EBUKZ | Sankt Martin | [46.61721, 13.82879](https://www.geonames.org/2766523/) | [Locality](https://mapcarta.com/de/N240122018) |
+| MKMCS | Braunschweig | [52.269167, 10.521111](https://www.braunschweig.de/leben/stadtplan_verkehr/geografie/index.php) | [Locality](https://www.geonames.org/2945024/) |
+| PTELT | George Town | [-41.10559, 146.82606](https://www.geonames.org/2165718/) | [Locality](https://mapcarta.com/George_Town_%28Tasmania%29) |
+| VUEKM | Kyrenia | [35.33634, 33.31729](https://www.geonames.org/146412/) | [Locality](https://mapcarta.com/Kyrenia) |
+| WZ59E | Неготино | [41.48456, 22.09056](https://www.geonames.org/787716/) | [Locality](https://mapcarta.com/Negotino) |
+| XCTMV | Rožaje | [42.83299, 20.16652](https://www.geonames.org/786234/) | [Locality](https://mapcarta.com/Ro%C5%BEaje) |
+| LCJPA | Brooklyn, Cattaraugus | [42.43312, -78.74836](https://www.geonames.org/5110300/) | [East Otto](https://mapcarta.com/22566278) |
+
+The historical county qualifier and [map inventory](https://blockbefore.com/ny/place-brooklyn-cattaraugus-ny.html)
+identify a hamlet in western New York. 89NFP stays in New York City.
+The label and zone are unchanged.
+
 ## Settlement review after 1.4.0
 
 We use the GeoNames populated place for each city. Distances below are
@@ -85,7 +113,7 @@ and local authorities. Examples include [Bettembourg](https://bettembourg.lu/),
 [Peterhof](https://www.gov.spb.ru/helper/culture/suburbs/petrodvorets/)
 and [Đà Lạt](https://vietnam.travel/vi/place-to-go/south-central-coast-central-highlands/dalat/).
 
-Eleven pairs share a display name. In each pair the two points match the
+At the time of this earlier review eleven pairs shared a display name. The Brooklyn conclusion is superseded by the 1.4.2 review above. In each pair the two points match the
 same GeoNames settlement within 8 km. Keep both IDs and their individual
 coordinates. The shared label alone cannot determine whether both catalog
 points were originally intended to represent that settlement.
@@ -231,3 +259,7 @@ labels and IANA zones. Each location has one point. This review uses the
   at 54° N, 128° E. This point represents the region.
   [Local time](https://www.consultant.ru/document/cons_doc_LAW_114656/b2707989c276b5a188e63bc41e7bcbcc18723de8/)
   is UTC+9 in 2027. Applications should use Asia/Yakutsk.
+
+### Altay search terms
+
+The [district administration](https://altai.bo.gov.mn/zdtg-taniltsuulga/) identifies Чихэртэй as the centre of Altai district in Bayan Ölgii. Search for “Altay Bayan Olgey” or “Баян-Өлгий Алтай” to select 3A9RX. “Govi Altay” and “Говь-Алтай” select [Altai city](https://govi-altai.gazar.gov.mn/?p=2490), AP9XQ. Both rows keep the historical Altay spelling. A city-name match for Altai or Алтай still ranks ahead of the district alias. These search hints do not change the stored cities, coordinates or time zones.

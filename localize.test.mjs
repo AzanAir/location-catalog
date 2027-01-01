@@ -280,3 +280,25 @@ test("historical spellings stay searchable without confusing Kaédi and Zouérat
   assert.ok(!search("Zouerate").some(row => row.id === "VJKGY"));
   assert.equal(locationNames(byId.get("C984L")).local, "Tuxtla Gutiérrez");
 });
+
+test("Brooklyn in Cattaraugus and Brooklyn in NYC retain distinct IDs and points", () => {
+  for (const [id, lat, lon] of [["LCJPA",42.43312,-78.74836],["89NFP",40.6501,-73.94958]]) {
+    const p = locations.find(row => row.id === id);
+    assert.deepEqual([p.latitude,p.longitude,p.timezone], [lat,lon,"America/New_York"]);
+  }
+});
+
+test("province terms disambiguate the Mongolian Altay aliases without moving either record",()=>{
+  for(const locale of ["en","tr","mn"]){
+    const search=createLocationSearch(locale);
+    const ids=q=>search(q).filter(row=>row.countryCode==="MN").map(row=>row.id);
+    assert.deepEqual(ids("Altay"),["3A9RX","AP9XQ"]);
+    for(const q of ["Altai","Алтай"])assert.deepEqual(ids(q),["AP9XQ","3A9RX"],q);
+    for(const q of ["Altay (Govi Altay)","Gobi Altai","Говь-Алтай","AP9XQ"])
+      assert.deepEqual(ids(q),["AP9XQ"],q);
+    for(const q of ["Altay (Bayan Olgey)","Bayan-Ölgii Altay","Altai Bayan Olgii","Баян-Өлгий Алтай","Чихэртэй Баян-Өлгий","3A9RX"])
+      assert.deepEqual(ids(q),["3A9RX"],q);
+    assert.equal(search("Govi Altay")[0],byId.get("AP9XQ"));
+    assert.equal(search("Altay Bayan Olgey")[0],byId.get("3A9RX"));
+  }
+});

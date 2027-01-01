@@ -1,5 +1,5 @@
 {
-  "version": "1.4.1",
+  "version": "1.4.2",
   "idNamespace": "azanair",
   "counts": {
     "districts": 8490,
@@ -8,9 +8,9 @@
     "countryCodes": 204
   },
   "sha256": {
-    "locations.json": "882de7d67d5bce26f04ab12efc0748fcf7269dce4d9114858969b8096b952485",
+    "locations.json": "13034d63cbe094897aa203ab1624ee0c70a43d6d23270fe6cbe38574a8b49146",
     "translations.json": "a55fc2b5c6bbda261dcde33f45681adf938b20c9a01dcef9ae72538b1b865325",
-    "search-aliases.json": "99effd2c74c3e487d1efc626eb6a74fbe7e6b89a0e6b4e3aa90d3117fb356280",
+    "search-aliases.json": "6ee06510e97cab3be9584ec2001ac9662121c7cbf0f189074c7525fa3ee531ee",
     "latin.json": "b52df2ed2c34d86ecaabcf1d59a13a72636651ba9b08fd88d398109e8eda51ea"
   }
 }
